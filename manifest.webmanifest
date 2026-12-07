@@ -1,0 +1,9 @@
+{
+  "name": "字閃 - Kanji Roguelite",
+  "short_name": "字閃",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#171715",
+  "theme_color": "#171715",
+  "lang": "ja"
+}

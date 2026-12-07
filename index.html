@@ -1,116 +1,61 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171715">
-<title>字閃 - Kanji Roguelite</title>
-<link rel="manifest" href="manifest.webmanifest">
-<style>
-:root{--bg:#171715;--panel:#24231f;--panel2:#302e28;--ink:#f2ead8;--muted:#b5aa93;--gold:#c6a45c;--red:#a94e42;--blue:#587b8c;--green:#758b65}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#343027 0,#1d1c19 45%,#121210 100%);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;min-height:100vh}
-button{font:inherit;color:inherit;border:0;cursor:pointer}button:disabled{opacity:.35;cursor:default}
-.app{max-width:760px;margin:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #665c48;padding:5px 2px 12px;margin-bottom:12px}
-.logo{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:24px;letter-spacing:.2em;font-weight:800}.sub{font-size:10px;color:var(--muted);letter-spacing:.18em}
-.pill{background:#353127;border:1px solid #65583d;border-radius:99px;padding:6px 10px;font-size:12px;color:#e5d4a7}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}.stat{background:#24231f;border:1px solid #484337;border-radius:10px;padding:8px;text-align:center}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{font-size:18px;font-variant-numeric:tabular-nums}
-.progress{height:7px;background:#3a3831;border-radius:8px;overflow:hidden;margin:8px 0 14px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#8c7140,#d5b76e);width:0%;transition:width .25s}
-.section{background:rgba(34,33,29,.92);border:1px solid #4a4437;border-radius:14px;padding:12px;margin:10px 0}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.section h2{font-family:"Yu Mincho",serif;font-size:15px;letter-spacing:.12em;margin:0}.hint{font-size:11px;color:var(--muted)}
-.playarea{min-height:120px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;background:rgba(0,0,0,.18);border-radius:10px}
-.empty{font-size:12px;color:#8f8879}
-.card{position:relative;width:clamp(75px,18vw,104px);aspect-ratio:5/7;background:linear-gradient(145deg,#f4edda,#e4d8bb);color:#26231d;border-radius:7px;border:2px solid #b9aa88;box-shadow:0 4px 10px #0008;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 5px;overflow:hidden;transition:transform .12s,border-color .12s,filter .12s}
-.card:before{content:"";position:absolute;inset:4px;border:1px solid #b6a989;pointer-events:none}
-.card .rarity{align-self:flex-start;font-size:8px;letter-spacing:.08em;color:#716348;z-index:1}
-.glyph{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;font-weight:900;font-size:clamp(38px,10vw,58px);line-height:1;text-shadow:0 1px #fff8;z-index:1}
-.card .meta{width:100%;display:flex;justify-content:space-between;font-size:9px;font-weight:700;z-index:1}
-.card.selected{transform:translateY(-12px);border-color:#c59d46;box-shadow:0 0 0 2px #c59d4666,0 8px 16px #0009}
-.card.played{filter:saturate(.8);border-color:#b18d4d}
-.card.rare{background:linear-gradient(145deg,#e9e3d3,#cbd8d8);border-color:#6d8b91}.card.rare:before{border-color:#78949a}
-.card.epic{background:linear-gradient(145deg,#f0e2d0,#e1c1b4);border-color:#a45c4b}.card.epic:before{border-color:#b06a59}
-.card.legend{background:linear-gradient(145deg,#f5e8c6,#d8c08a);border-color:#b28a3f}.card.legend:before{border:2px double #b28a3f}
-.hand{display:flex;justify-content:center;align-items:flex-end;gap:7px;flex-wrap:wrap;padding:8px 0 3px}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{background:#665333;border:1px solid #a88a51;border-radius:9px;padding:11px 15px;font-weight:700;font-size:13px;flex:1}
-.btn.secondary{background:#34332d;border-color:#5c5749}.btn.danger{background:#633a32;border-color:#986052}
-.btn:active{transform:translateY(1px)}
-.scoreline{display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums}.scorebig{font-family:"Yu Mincho",serif;font-size:30px;color:#e4c477;font-weight:800}
-.log{max-height:190px;overflow:auto;font-size:12px;line-height:1.65;color:#ddd1b8}.log .line{border-bottom:1px solid #ffffff10;padding:4px 0}.log b{color:#e6c879}
-.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#eee2c8;color:#211e18;padding:10px 16px;border-radius:9px;font-size:13px;font-weight:700;box-shadow:0 4px 18px #0009;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}.toast.show{opacity:1}
-.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal{width:min(420px,100%);background:#26241e;border:1px solid #8c7549;border-radius:15px;padding:20px;text-align:center}.modal h2{font-family:"Yu Mincho",serif;color:#e8cc8d}.modal p{font-size:13px;color:#d2c6ad;line-height:1.7}
-@media(max-width:380px){.stats{gap:4px}.stat{padding:7px 3px}.stat strong{font-size:16px}.hand{gap:4px}.card{width:clamp(62px,17vw,82px);padding:6px 4px}.glyph{font-size:39px}}
-</style>
-</head>
-<body>
-<div class="app">
-<header><div><div class="logo">字閃</div><div class="sub">KANJI ROGUELITE · BETA 0.1</div></div><div class="pill" id="phase">第1幕 / ROUND 1</div></header>
-<div class="stats">
- <div class="stat"><small>目標点</small><strong id="target">300</strong></div>
- <div class="stat"><small>獲得点</small><strong id="roundScore">0</strong></div>
- <div class="stat"><small>残り手数</small><strong id="hands">4</strong></div>
- <div class="stat"><small>所持銭</small><strong id="money">4</strong></div>
-</div>
-<div class="progress"><i id="bar"></i></div>
-<div class="section">
- <div class="section-head"><h2>場</h2><span class="hint" id="playCount">0 / 3枚 選択中</span></div>
- <div class="playarea" id="playarea"><span class="empty">手札から漢字を選び、「出す」を押してください</span></div>
- <div class="scoreline" style="margin-top:9px"><span class="hint">今回の得点</span><strong class="scorebig" id="lastScore">0</strong></div>
- <div class="controls"><button class="btn" id="playBtn">選択した漢字を出す</button><button class="btn secondary" id="discardBtn">選択解除</button></div>
-</div>
-<div class="section">
- <div class="section-head"><h2>手札</h2><span class="hint">タップで選択 / 最大3枚</span></div>
- <div class="hand" id="hand"></div>
- <div class="controls"><button class="btn secondary" id="drawBtn">手札を補充</button><button class="btn secondary" id="restartBtn">最初から</button></div>
-</div>
-<div class="section">
- <div class="section-head"><h2>得点内訳</h2><span class="hint">今回の計算ログ</span></div>
- <div class="log" id="log"><div class="line">漢字を選んでプレイすると、得点の内訳がここに表示されます。</div></div>
-</div>
-</div>
-<div class="toast" id="toast"></div>
-<div class="overlay" id="overlay"><div class="modal"><h2 id="modalTitle">ROUND CLEAR</h2><p id="modalText"></p><button class="btn" id="modalBtn">次へ</button></div></div>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171715"><title>字閃 Beta 0.2</title><link rel="manifest" href="manifest.webmanifest"><style>
+:root{--bg:#171715;--p:#282620;--line:#625640;--ink:#f2ead8;--muted:#b9ad96;--gold:#d2b36f}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#393329,#171715 65%);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}.app{max-width:800px;margin:auto;padding:12px 12px 28px}button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.35}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}.logo{font:900 25px "Yu Mincho",serif;letter-spacing:.2em}.sub,.hint{font-size:10px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}.stat,.panel{background:#25231f;border:1px solid #4b4437;border-radius:10px}.stat{text-align:center;padding:7px 2px}.stat small{display:block;color:var(--muted);font-size:9px}.stat b{font-size:16px}.bar{height:6px;background:#484236;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:0}.panel{padding:10px;margin:9px 0}.head{display:flex;justify-content:space-between;margin-bottom:8px}.head b{font:700 14px "Yu Mincho",serif}.arena,.hand{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:8px;background:#0002;border-radius:8px;min-height:85px}.card{width:clamp(58px,16vw,90px);aspect-ratio:5/7;background:linear-gradient(145deg,#f4edda,#e3d7b9);color:#28241d;border:2px solid #b9a987;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5px;box-shadow:0 3px 8px #0008}.card.rare{background:linear-gradient(145deg,#e5e9e0,#c8d8d7);border-color:#688b94}.card.epic{background:linear-gradient(145deg,#f1dfd0,#dfb9ac);border-color:#a65345}.card.selected{transform:translateY(-10px);outline:2px solid var(--gold)}.glyph{font:900 clamp(32px,9vw,50px)/1 "Yu Mincho","Hiragino Mincho ProN",serif}.card small{font-size:8px}.meta{display:flex;justify-content:space-between;width:100%;font-size:8px;font-weight:bold}.btnrow{display:flex;gap:6px;margin-top:8px}.btn{flex:1;border:1px solid #a58a51;background:#665333;border-radius:8px;padding:10px 6px;font-size:12px;font-weight:bold}.secondary{background:#353229;border-color:#625a48}.red{background:#643d34}.score{font:900 27px "Yu Mincho",serif;color:#e5c77f}.items{display:flex;gap:6px;flex-wrap:wrap}.item{flex:1 1 120px;background:#333027;border:1px solid #70603e;border-radius:8px;padding:8px;font-size:11px}.item b{display:block;color:#e5c77f}.log{font-size:11px;line-height:1.6;max-height:150px;overflow:auto}.log div{border-bottom:1px solid #ffffff12;padding:3px}.overlay{display:none;position:fixed;inset:0;background:#000c;align-items:center;justify-content:center;padding:14px}.modal{width:min(500px,100%);max-height:88vh;overflow:auto;background:#29261f;border:1px solid #9b7d48;border-radius:13px;padding:14px}.modal h2{font:800 20px "Yu Mincho",serif;color:#e7c982}.shop{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.shop button{background:#353128;border:1px solid #6b5b3d;border-radius:8px;padding:9px;text-align:left;font-size:11px}.shop b{display:block;color:#e5c77f}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eee2c8;color:#211e18;padding:9px 14px;border-radius:8px;opacity:0;pointer-events:none}.toast.on{opacity:1}@media(max-width:360px){.card{width:55px}.glyph{font-size:30px}.stat b{font-size:14px}}
+</style></head><body><div class="app">
+<div class="top"><div><div class="logo">字閃</div><div class="sub">KANJI ROGUELITE · BETA 0.2</div></div><button class="btn secondary" id="help">遊び方</button></div>
+<div class="stats"><div class="stat"><small>目標点</small><b id="target">500</b></div><div class="stat"><small>獲得点</small><b id="score">0</b></div><div class="stat"><small>残り手数</small><b id="hands">4</b></div><div class="stat"><small>所持銭</small><b id="money">4</b></div><div class="stat"><small>手札</small><b id="hn">5</b></div></div><div class="bar"><i id="progress"></i></div>
+<div class="panel"><div class="head"><b>場</b><span class="hint" id="seln">0 / 3枚</span></div><div class="arena" id="arena">手札から漢字を選択してください</div><div class="head" style="margin-top:8px"><span class="hint">今回の獲得点</span><strong class="score" id="last">0</strong></div><div class="btnrow"><button class="btn" id="play">選択した漢字を出す</button><button class="btn secondary" id="clear">選択解除</button></div></div>
+<div class="panel"><div class="head"><b>手札</b><span class="hint">タップで選択・解除</span></div><div class="hand" id="hand"></div><div class="btnrow"><button class="btn secondary" id="draw">手札を補充</button><button class="btn secondary" id="sort">画数順</button></div></div>
+<div class="panel"><div class="head"><b>所持アイテム</b><span class="hint" id="icap">0 / 5</span></div><div class="items" id="items"></div><div class="head" style="margin-top:10px"><b>消耗品</b><span class="hint" id="ccap">0 / 2</span></div><div class="items" id="cons"></div></div>
+<div class="panel"><div class="head"><b>得点内訳</b><span class="hint">役・効果の発動履歴</span></div><div class="log" id="log">プレイすると内訳が表示されます。</div></div>
+<div class="btnrow"><button class="btn secondary" id="save">セーブ</button><button class="btn red" id="reset">ランをリセット</button></div></div>
+<div class="overlay" id="overlay"><div class="modal"><h2 id="mt"></h2><div id="mb"></div><div class="btnrow"><button class="btn secondary" id="close">閉じる</button></div></div></div><div class="toast" id="toast"></div>
 <script>
-const CARDS=[
- ['日',4,4],['月',4,4],['火',4,4],['水',4,4],['木',4,4],['金',8,8],['土',3,3],['山',3,3],['川',3,3],['人',2,2],
- ['口',3,3],['手',4,4],['心',4,4],['力',2,2],['目',5,5],['耳',6,6],['雨',8,8],['花',7,7],['空',8,8],['星',9,9],
- ['夢',13,13],['炎',8,8],['氷',5,5],['龍',16,16,1],['愛',13,13,1],['鬱',29,29,2],['森',12,12],['明',8,8],['音',9,9],['光',6,6]
-];
-const WORDS=[{w:'日月',p:45},{w:'火山',p:40},{w:'山川',p:35},{w:'花火',p:55},{w:'青空',p:0},{w:'雨水',p:45},{w:'木目',p:35},{w:'人口',p:30},{w:'手足',p:40},{w:'天地',p:55},{w:'年月',p:55},{w:'星空',p:60},{w:'森林',p:65},{w:'火炎',p:50},{w:'愛情',p:0}];
-const $=id=>document.getElementById(id);
-let state;
-function fresh(){let pool=[];for(let i=0;i<3;i++)pool.push(...shuffle(CARDS).slice(0,10).map(c=>({...cardObj(c),id:crypto.randomUUID()})));state={round:1,target:300,score:0,hands:4,money:4,deck:pool,hand:[],played:[],last:0,log:[]};draw(5);render()}
-function cardObj(c){return {kanji:c[0],strokes:c[1],base:c[2],rarity:c[3]||0}}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function draw(n){for(let i=0;i<n&&state.hand.length<8;i++){if(!state.deck.length)state.deck=shuffle(state.played.splice(0));if(state.deck.length)state.hand.push(state.deck.pop())}}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1400)}
-function selected(){return state.hand.filter(c=>c.sel)}
-function play(){let chosen=selected();if(!chosen.length)return toast('漢字を選択してください');if(chosen.length>3)return;let logs=[],base=0,mult=1;
- chosen.forEach(c=>{base+=c.base;logs.push(`${c.kanji}：${c.strokes}画 → 基本点 ${c.base}`)});
- // superlinear stroke-count bonus, kept modest for first beta
- let strokes=chosen.reduce((s,c)=>s+c.strokes,0);let strokeBonus=Math.floor(Math.pow(strokes,1.22));base+=strokeBonus;logs.push(`総画数 ${strokes}画 → 画数ボーナス +${strokeBonus}`);
- // repeated character role
- let counts={};chosen.forEach(c=>counts[c.kanji]=(counts[c.kanji]||0)+1);let dup=Object.values(counts).filter(n=>n>1).reduce((s,n)=>s+n*(n-1)*12,0);if(dup){base+=dup;logs.push(`同字重複役 → +${dup}`)}
- // same stroke count role
- let byStroke={};chosen.forEach(c=>byStroke[c.strokes]=(byStroke[c.strokes]||0)+1);let sameStroke=Object.values(byStroke).filter(n=>n>=2).reduce((s,n)=>s+n*8,0);if(sameStroke){base+=sameStroke;logs.push(`同画数役 → +${sameStroke}`)}
- // exact two-character compounds only, full set order-independent
- let chars=chosen.map(c=>c.kanji);let words=WORDS.filter(x=>x.p>0&&[...x.w].length===2&&[...x.w].every(ch=>chars.includes(ch))&&[...x.w].every(ch=>chars.filter(v=>v===ch).length >= [...x.w].filter(v=>v===ch).length));
- let wordBonus=0;let used=new Set();words.forEach(w=>{if(!used.has(w.w)){wordBonus+=w.p;used.add(w.w);logs.push(`熟語「${w.w}」成立 → +${w.p}`)}});base+=wordBonus;
- if(chosen.length>=3){mult+=0.5;logs.push('三枚同時プレイ → ×1.5')}
- let total=Math.floor(base*mult);state.score+=total;state.last=total;state.hands--;state.played.push(...chosen.map(c=>({...c,sel:false})));state.hand=state.hand.filter(c=>!c.sel);state.log=logs;
- if(state.score>=state.target){state.money+=4;showModal('ROUND CLEAR',`目標 ${state.target} 点を達成。報酬として4銭を獲得しました。`,'次のラウンドへ',nextRound)}
- else if(state.hands<=0){showModal('GAME OVER',`今回の得点は ${state.score} 点。目標 ${state.target} 点に届きませんでした。`,'もう一度',fresh)}
- render();
-}
-function nextRound(){state.round++;state.target=Math.ceil(state.target*1.65);state.score=0;state.hands=4;state.hand=[];draw(5);render()}
-function showModal(title,msg,btn,fn){$('modalTitle').textContent=title;$('modalText').textContent=msg;$('modalBtn').textContent=btn;$('modalBtn').onclick=()=>{$('overlay').style.display='none';fn()};$('overlay').style.display='flex'}
-function render(){if(!state)return;$('phase').textContent=`第1幕 / ROUND ${state.round}`;$('target').textContent=state.target.toLocaleString();$('roundScore').textContent=state.score.toLocaleString();$('hands').textContent=state.hands;$('money').textContent=state.money;$('bar').style.width=Math.min(100,state.score/state.target*100)+'%';$('lastScore').textContent=state.last.toLocaleString();$('playCount').textContent=`${selected().length} / 3枚 選択中`;
- $('hand').innerHTML='';state.hand.forEach(c=>{let el=document.createElement('button');el.className=`card ${c.sel?'selected':''} ${c.rarity===1?'rare':c.rarity===2?'legend':''}`;el.innerHTML=`<span class="rarity">${c.rarity===2?'LEGEND':c.rarity===1?'RARE':'KANJI'}</span><span class="glyph">${c.kanji}</span><span class="meta"><span>${c.strokes}画</span><span>基本 ${c.base}</span></span>`;el.onclick=()=>{if(!c.sel&&selected().length>=3)return toast('一度に選べるのは3枚までです');c.sel=!c.sel;render()};$('hand').appendChild(el)});
- $('playarea').innerHTML='';let chosen=selected();if(!chosen.length)$('playarea').innerHTML='<span class="empty">手札から漢字を選び、「出す」を押してください</span>';chosen.forEach(c=>{let el=document.createElement('div');el.className=`card played ${c.rarity===1?'rare':c.rarity===2?'legend':''}`;el.innerHTML=`<span class="rarity">PLAY</span><span class="glyph">${c.kanji}</span><span class="meta"><span>${c.strokes}画</span><span>基本 ${c.base}</span></span>`;$('playarea').appendChild(el)});
- $('playBtn').disabled=selected().length===0||state.hands<=0;$('discardBtn').disabled=selected().length===0;$('drawBtn').disabled=state.hand.length>=5;
- $('log').innerHTML=state.log.length?state.log.map(x=>`<div class="line">${x}</div>`).join(''):'<div class="line">漢字を選んでプレイすると、得点の内訳がここに表示されます。</div>';
-}
-$('playBtn').onclick=play;$('discardBtn').onclick=()=>{state.hand.forEach(c=>c.sel=false);render()};$('drawBtn').onclick=()=>{let before=state.hand.length;draw(5-before);render();toast(`${state.hand.length-before}枚補充しました`)};$('restartBtn').onclick=()=>showModal('RESTART','現在のランを終了して最初から始めますか？','最初から',fresh);
-fresh();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-</body></html>
+const $=x=>document.getElementById(x), data=[['日',4,'日','日'],['月',4,'月','月'],['火',4,'火','火'],['水',4,'水','水'],['木',4,'木','木'],['金',8,'金','金'],['土',3,'土','土'],['山',3,'山','山'],['川',3,'川','川'],['人',2,'人','人'],['口',3,'口','口'],['手',4,'手','手'],['心',4,'心','心'],['力',2,'力','力'],['目',5,'目','目'],['雨',8,'雨','雨'],['花',7,'艹','化'],['空',8,'穴','工'],['星',9,'日','生'],['夢',13,'夕','艹'],['炎',8,'火','火'],['氷',5,'水','水'],['龍',16,'龍','龍',1],['愛',13,'心','夂',1],['森',12,'木','木'],['明',8,'日','月'],['音',9,'音','立'],['光',6,'儿','小'],['青',8,'青','生'],['鬱',29,'鬱','鬱',2]];
+const words=[['日月',45],['火山',42],['山川',35],['花火',58],['雨水',46],['木目',35],['人口',32],['手足',42],['天地',58],['年月',54],['星空',65],['森林',72],['火炎',50],['明月',58],['日光',52],['水星',58],['大人',38],['青空',52],['空気',54],['電気',65],['友情',78],['愛情',85],['精神',80],['自然',90],['世界',92],['日本',90],['希望',78],['勇気',75],['夢中',65],['大地',58],['火花',62],['心身',48],['光明',70],['音楽',82],['龍神',110]];
+const itemDefs=[['brush','名筆','プレイ漢字1枚ごとに+4点',5,'flat',4],['dictionary','古語辞典','熟語ごとに+35点',6,'word',35],['seal','朱印','2種類以上の役成立で×1.5',7,'roleMult',1.5],['inkstone','硯','同画数役を2倍',6,'strokeRole',2],['thread','縁の糸','同部首役で+70点',6,'radical',70],['oldbook','古書','熟語点を1.3倍',8,'wordMult',1.3],['gold','金箔押し','最終倍率+0.25',9,'mult',.25],['collector','蒐集家','クリア報酬+3銭',8,'cash',3],['bell','余韻の鈴','3枚プレイで+90点',6,'three',90],['mirror','鏡文字','同じ漢字があれば×2',8,'duplicateMult',2],['brush2','豪筆','画数ボーナスを1.5倍',8,'strokeMult',1.5]];
+const consumDefs=[['墨継ぎ','次のプレイ×2','nextMult'],['熟語札','次のプレイに熟語点+100','nextWord'],['研磨','選択カードの基本点+5','upgrade'],['浄書','選択カードを除去','remove']];
+let S,toastTimer;
+function shuffle(a){a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function card(d){return {id:Math.random().toString(36).slice(2),k:d[0],st:d[1],rad:d[2],part:d[3],rar:d[4]||0,base:d[1],sel:false}}
+function say(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),1400)}
+function log(t){S.log.push(t);if(S.log.length>45)S.log.shift()}
+function selected(){return S.hand.filter(c=>c.sel)}
+function draw(n,trigger=true){let got=0;while(n-->0&&S.hand.length<8){if(!S.deck.length){S.deck=shuffle(S.discard);S.discard=[]}if(!S.deck.length)break;S.hand.push(S.deck.pop());got++}if(trigger&&got&&S.items.some(i=>i.effect==='drawCash')&&S.drawCash<2){S.money++;S.drawCash++;log('雲錦：補充で+1銭')}return got}
+function fresh(){let start=['日','月','火','水','木','土','山','川','人','口','手','心','力','目','雨','花','空','星','炎','氷'];S={round:1,target:500,score:0,hands:4,money:4,deck:shuffle(start.map(k=>card(data.find(d=>d[0]===k)))),hand:[],discard:[],items:[],cons:[],maxItems:5,maxCons:2,log:[],last:0,nextMult:false,nextWord:0,drawCash:0};draw(5,false);save();render()}
+function getWords(cs){let ks=cs.map(c=>c.k),out=[];words.forEach(([w,p])=>{let arr=[...w],copy=[...ks];if(arr.every(ch=>{let i=copy.indexOf(ch);if(i<0)return false;copy.splice(i,1);return true}))out.push({w,p})});return out}
+function play(){let cs=selected();if(!cs.length)return say('漢字を選択してください');let lines=[],base=cs.reduce((a,c)=>a+c.base,0),mult=1,roles=0;lines.push(`カード基本点：${cs.map(c=>c.k+' '+c.base).join(' + ')} = ${base}`);
+let st=cs.reduce((a,c)=>a+c.st,0),sb=Math.floor(st**1.22);if(S.items.some(i=>i.effect==='strokeMult'))sb=Math.floor(sb*1.5);base+=sb;lines.push(`総画数 ${st}画ボーナス +${sb}`);
+let groups=(key)=>{let m={};cs.forEach(c=>m[c[key]]=(m[c[key]]||0)+1);return Object.values(m).filter(n=>n>1)};
+let dup=groups('k').reduce((a,n)=>a+n*(n-1)*18,0);if(dup){base+=dup;roles++;lines.push(`同字役 +${dup}`)}
+let sr=groups('st').reduce((a,n)=>a+n*10,0);if(sr){sr*=S.items.filter(i=>i.effect==='strokeRole').length?2:1;base+=sr;roles++;lines.push(`同画数役 +${sr}`)}
+let rr=groups('rad').reduce((a,n)=>a+n*22,0);if(rr){base+=rr;roles++;lines.push(`同部首役 +${rr}`);let b=S.items.filter(i=>i.effect==='radical').length*70;base+=b;if(b)lines.push(`縁の糸 +${b}`)}
+let pr=groups('part').reduce((a,n)=>a+n*16,0);if(pr){base+=pr;roles++;lines.push(`共通構成要素役 +${pr}`)}
+let ws=getWords(cs),wp=0;ws.forEach(w=>{let p=S.items.some(i=>i.effect==='wordMult')?Math.floor(w.p*1.3):w.p;wp+=p;lines.push(`熟語「${w.w}」 +${p}`)});if(ws.length){base+=wp;roles++;let bonus=S.items.filter(i=>i.effect==='word').length*35*ws.length;base+=bonus;if(bonus)lines.push(`古語辞典 +${bonus}`)}
+let flat=S.items.filter(i=>i.effect==='flat').length*4*cs.length;base+=flat;if(flat)lines.push(`名筆 +${flat}`);
+if(cs.length===3){mult+=.5;let b=S.items.filter(i=>i.effect==='three').length*90;base+=b;lines.push(`3枚プレイ ×1.5${b?' / 鈴 +'+b:''}`)}
+if(roles>=2&&S.items.some(i=>i.effect==='roleMult')){mult*=1.5;lines.push('朱印：複数役 ×1.5')}
+let add=S.items.filter(i=>i.effect==='mult').length*.25;if(add){mult+=add;lines.push(`金箔押し 倍率 +${add}`)}
+if(cs.length>1&&groups('k').length&&S.items.some(i=>i.effect==='duplicateMult')){mult*=2;lines.push('鏡文字 ×2')}
+if(S.nextWord){base+=S.nextWord;lines.push(`熟語札 +${S.nextWord}`);S.nextWord=0}if(S.nextMult){mult*=2;lines.push('墨継ぎ ×2');S.nextMult=false}
+let total=Math.floor(base*mult);lines.push(`合計：${base} × ${mult.toFixed(2)} = ${total}`);S.score+=total;S.last=total;S.hands--;S.log=lines;S.discard.push(...cs.map(c=>({...c,sel:false})));S.hand=S.hand.filter(c=>!c.sel);
+if(S.score>=S.target)clearRound();else if(S.hands<=0)endRun();save();render()}
+function clearRound(){let reward=4+S.items.filter(i=>i.effect==='cash').length*3;S.money+=reward;log(`ラウンド達成報酬 +${reward}銭`);shop()}
+function endRun(){modal('ラン終了',`目標 ${S.target} 点に届きませんでした。到達ラウンド：${S.round}。`,[['新しいラン',()=>{close();fresh()}]])}
+function modal(title,html,actions=[]){$('mt').textContent=title;$('mb').innerHTML=html+(actions.length?'<div class="btnrow">'+actions.map((a,i)=>`<button class="btn ${i?'secondary':''}" data-a="${i}">${a[0]}</button>`).join('')+'</div>':'');$('mb').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>actions[+b.dataset.a][1]());$('overlay').style.display='flex'}
+function close(){$('overlay').style.display='none'}
+function shop(){let available=shuffle(itemDefs.filter(d=>!S.items.some(i=>i.id===d[0]))).slice(0,3),ks=shuffle(data).slice(0,3).map(card);S.shop={available,ks};let html='<p>銭を使ってアイテムや漢字を購入できます。アイテムはラン中有効です。</p><div class="shop" id="shoplist"></div><div class="btnrow"><button class="btn secondary" id="reroll">品揃え更新（2銭）</button><button class="btn" id="next">次のラウンドへ</button></div>' ;modal('行商人',html);drawShop()}
+function drawShop(){let g=$('shoplist');if(!g)return;g.innerHTML='';S.shop.available.forEach(d=>{let b=document.createElement('button');b.innerHTML=`<b>${d[1]} · ${d[3]}銭</b>${d[2]}`;b.disabled=S.money<d[3]||S.items.length>=S.maxItems;b.onclick=()=>{S.money-=d[3];S.items.push({id:d[0],name:d[1],desc:d[2],effect:d[4],value:d[5]});S.shop.available=S.shop.available.filter(x=>x[0]!==d[0]);save();render();drawShop()};g.append(b)});
+S.shop.ks.forEach(c=>{let cost=c.rar===2?5:c.rar===1?4:2,b=document.createElement('button');b.innerHTML=`<b>漢字「${c.k}」 · ${cost}銭</b>${c.st}画 / 基本点 ${c.base}<br>デッキに追加`;b.disabled=S.money<cost;b.onclick=()=>{S.money-=cost;S.deck.push(c);S.shop.ks=S.shop.ks.filter(x=>x.id!==c.id);save();render();drawShop()};g.append(b)});
+$('reroll').onclick=()=>{if(S.money<2)return say('銭が足りません');S.money-=2;S.shop={available:shuffle(itemDefs.filter(d=>!S.items.some(i=>i.id===d[0]))).slice(0,3),ks:shuffle(data).slice(0,3).map(card)};render();drawShop()};
+$('next').onclick=()=>{close();S.round++;S.target=Math.ceil(S.target*1.65);S.score=0;S.hands=4;S.drawCash=0;S.hand=[];S.log=[];S.last=0;draw(5);save();render()}}
+function useCons(i){let c=S.cons[i],target=selected()[0];if(['upgrade','remove'].includes(c.effect)&&!target)return say('対象カードを1枚選択してください');if(c.effect==='nextMult')S.nextMult=true;if(c.effect==='nextWord')S.nextWord+=100;if(c.effect==='upgrade')target.base+=5;if(c.effect==='remove'){S.hand=S.hand.filter(x=>x.id!==target.id);S.deck=S.deck.filter(x=>x.id!==target.id);S.discard=S.discard.filter(x=>x.id!==target.id)}S.cons.splice(i,1);log(`${c.name}を使用`);save();render()}
+function save(){try{localStorage.setItem('jisen-v02',JSON.stringify(S))}catch(e){}}
+function render(){if(!S)return;$('target').textContent=S.target.toLocaleString();$('score').textContent=S.score.toLocaleString();$('hands').textContent=S.hands;$('money').textContent=S.money;$('hn').textContent=S.hand.length;$('progress').style.width=Math.min(100,S.score/S.target*100)+'%';$('last').textContent=S.last.toLocaleString();$('seln').textContent=selected().length+' / 3枚';$('hand').innerHTML='';S.hand.forEach(c=>{let b=document.createElement('button');b.className='card '+(c.sel?'selected ':'')+(c.rar===1?'rare':c.rar===2?'epic':'');b.innerHTML=`<small>${c.rar?'稀少':'漢字'}</small><span class="glyph">${c.k}</span><span class="meta"><span>${c.st}画</span><span>基本 ${c.base}</span></span>`;b.onclick=()=>{if(!c.sel&&selected().length>=3)return say('最大3枚です');c.sel=!c.sel;render()};$('hand').append(b)});
+$('arena').innerHTML=selected().length?selected().map(c=>`<div class="card"><small>PLAY</small><span class="glyph">${c.k}</span><span class="meta"><span>${c.st}画</span><span>基本 ${c.base}</span></span></div>`).join(''):'手札から漢字を選択してください';
+$('items').innerHTML=S.items.length?S.items.map(i=>`<div class="item"><b>${i.name}</b>${i.desc}</div>`).join(''):'<span class="hint">アイテムなし</span>';$('icap').textContent=`${S.items.length} / ${S.maxItems}`;
+$('cons').innerHTML=S.cons.length?S.cons.map((c,i)=>`<button class="item" data-c="${i}"><b>${c.name}</b>${c.desc}</button>`).join(''):'<span class="hint">消耗品なし（ショップ・報酬で追加予定）</span>';$('cons').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>useCons(+b.dataset.c));$('ccap').textContent=`${S.cons.length} / ${S.maxCons}`;
+$('log').innerHTML=S.log.length?S.log.map(x=>`<div>${x}</div>`).join(''):'プレイすると内訳が表示されます。';$('play').disabled=!selected().length;$('clear').disabled=!selected().length;$('draw').disabled=S.hand.length>=5||(!S.deck.length&&!S.discard.length)}
+$('play').onclick=play;$('clear').onclick=()=>{S.hand.forEach(c=>c.sel=false);render()};$('draw').onclick=()=>{let n=draw(5-S.hand.length);say(n+'枚補充しました');save();render()};$('sort').onclick=()=>{S.hand.sort((a,b)=>a.st-b.st);render()};$('save').onclick=()=>{save();say('この端末にセーブしました')};$('reset').onclick=()=>modal('ランをリセット','現在のランを破棄しますか？',[['リセット',()=>{close();fresh()}]]);$('close').onclick=close;$('help').onclick=()=>modal('遊び方','<p>最大3枚の漢字を選んでプレイ。画数、同字、同画数、同部首、共通構成要素、熟語が重なって得点になります。</p><p>目標点達成後はショップでアイテムや漢字を購入。アイテムはラン中継続して効果を発揮します。</p><p>消耗品の枠はありますが、この版では消耗品の入手経路が未実装です。熟語辞書・属性も試験用の限定データです。</p>');
+try{let saved=JSON.parse(localStorage.getItem('jisen-v02'));if(saved&&saved.deck&&saved.hand){S=saved;render()}else fresh()}catch(e){fresh()}
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

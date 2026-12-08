@@ -1,1 +1,9 @@
-{"name":"字閃 — 文字幽世","short_name":"字閃","start_url":"./","display":"standalone","background_color":"#100e0c","theme_color":"#17120e","lang":"ja"}
+{
+  "name": "字閃 — 幽世ノ綴リ",
+  "short_name": "字閃",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "lang": "ja"
+}

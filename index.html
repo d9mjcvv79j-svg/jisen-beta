@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171715"><title>字閃 — 文字幽世</title><link rel="manifest" href="manifest.webmanifest">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171715"><title>字閃 — 幽世ノ綴リ</title><link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--ink:#f1e8d5;--muted:#b9ad96;--gold:#d2b36f}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#393329,#171715 65%);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",-apple-system,BlinkMacSystemFont,sans-serif}.app{max-width:850px;margin:auto;padding:12px 12px 30px}button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.35;cursor:default}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #625640;padding-bottom:10px}.logo{font:900 25px "Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;letter-spacing:.2em}.sub,.hint{font-size:10px;color:var(--muted)}.topbtn{background:#353229;border:1px solid #625a48;border-radius:8px;padding:7px 9px;font-size:11px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}.stat,.panel{background:#25231f;border:1px solid #4b4437;border-radius:10px}.stat{text-align:center;padding:7px 2px}.stat small{display:block;color:var(--muted);font-size:9px}.stat b{font-size:16px}.bar{height:6px;background:#484236;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:0}.panel{padding:10px;margin:9px 0}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.head b{font:700 14px "Yu Mincho",serif}.arena,.hand{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:8px;background:#0002;border-radius:8px;min-height:84px}.card{width:clamp(58px,15vw,88px);aspect-ratio:5/7;background:linear-gradient(145deg,#f4edda,#e3d7b9);color:#28241d;border:2px solid #b9a987;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5px;box-shadow:0 3px 8px #0008;transition:transform .12s}.card.rare{background:linear-gradient(145deg,#e5e9e0,#c8d8d7);border-color:#688b94}.card.epic{background:linear-gradient(145deg,#f1dfd0,#dfb9ac);border-color:#a65345}.card.legend{background:linear-gradient(145deg,#f4e7c6,#d7c08c);border-color:#ae8740}.card.selected{transform:translateY(-9px);outline:2px solid var(--gold)}.glyph{font:900 clamp(32px,8.5vw,49px)/1 "Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif}.card small{font-size:8px}.meta{display:flex;justify-content:space-between;width:100%;font-size:8px;font-weight:bold}.btnrow{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.btn{flex:1;border:1px solid #a58a51;background:#665333;border-radius:8px;padding:10px 6px;font-size:12px;font-weight:bold}.secondary{background:#353229;border-color:#625a48}.red{background:#643d34}.green{background:#40513a;border-color:#71885d}.score{font:900 27px "Yu Mincho",serif;color:#e5c77f}.items{display:flex;gap:6px;flex-wrap:wrap}.item{flex:1 1 120px;background:#333027;border:1px solid #70603e;border-radius:8px;padding:8px;font-size:11px}.item b{display:block;color:#e5c77f}.log{font-size:11px;line-height:1.6;max-height:160px;overflow:auto}.log div{border-bottom:1px solid #ffffff12;padding:3px}.overlay{display:none;position:fixed;inset:0;background:#000c;align-items:center;justify-content:center;padding:12px;z-index:10}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#29261f;border:1px solid #9b7d48;border-radius:13px;padding:14px}.modal h2{font:800 20px "Yu Mincho",serif;color:#e7c982;margin:2px 0 8px}.modal p{font-size:12px;line-height:1.6;color:#d5c9b2}.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.shop button{background:#353128;border:1px solid #6b5b3d;border-radius:8px;padding:9px;text-align:left;font-size:11px;min-height:66px}.shop b{display:block;color:#e5c77f}.shop button:disabled{opacity:.35}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eee2c8;color:#211e18;padding:9px 14px;border-radius:8px;opacity:0;pointer-events:none;z-index:20;font-size:12px}.toast.on{opacity:1}.smallbtn{font-size:10px;padding:7px}.notice{font-size:11px;color:#d7c8a9;background:#171613;padding:8px;border-radius:7px;margin:7px 0}
 @media(max-width:360px){.card{width:54px}.glyph{font-size:29px}.stat b{font-size:14px}.btn{font-size:11px;padding:9px 4px}}
@@ -185,6 +185,64 @@ body{background-attachment:scroll}
  .side-stat b{font-size:17px}
  .side-progress{padding:6px 5px}
 }
+
+/* ===== Beta 1.2 : pixel yokai roguelite art direction ===== */
+:root{--ink:#f4e8c8;--muted:#b9a77f;--gold:#e7bd62;--panel:#171a20;--edge:#6f5940;--red:#9f3d35}
+body{background:#0b0e14;color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",monospace;background-image:radial-gradient(ellipse at 50% -10%,#34303a 0,#12151c 48%,#080a0f 100%);image-rendering:auto}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#9e9a8c 4px,transparent 5px);z-index:0}
+.app{position:relative;z-index:1;max-width:720px;padding:8px 9px 24px}
+.battle-tools{border:1px solid #6c583e;background:#171b23;padding:6px 9px;margin:0 0 7px;box-shadow:3px 3px 0 #050609;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.topbtn,.mini-action,.btn{border-radius:2px!important;border:1px solid #92744c!important;box-shadow:2px 2px 0 #07090d;background:linear-gradient(180deg,#3a3030,#201f26);font-family:monospace}
+.panel,.stat,.enemy-panel{border-radius:3px!important;border:1px solid #65543f!important;background:linear-gradient(145deg,#1d222b,#11151c)!important;box-shadow:3px 3px 0 #06080d,inset 0 0 0 1px #ffffff0a}
+.battle-header{display:block;margin:0 0 7px}
+.enemy-panel{display:grid!important;grid-template-columns:48% minmax(0,1fr)!important;gap:0!important;min-height:0!important;padding:7px!important;overflow:hidden}
+.enemy-visual{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;background:radial-gradient(ellipse at center,#4a3030 0,#1d2028 66%,#11151b);border:1px solid #806346;position:relative;overflow:hidden;min-height:220px}
+.enemy-visual:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#e8c98b0b 4px);pointer-events:none}
+.enemy-frame{width:100%;height:220px;display:flex;align-items:center;justify-content:center}
+.enemy-art{width:100%;height:100%;max-height:220px;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 5px 0 #050609);position:relative;z-index:1}
+.enemy-plate{width:100%;padding:5px 2px;text-align:center;background:#17151a;color:#e8c78a;border-top:1px solid #816747;font:9px monospace;letter-spacing:.15em}
+.enemy-copy{padding:7px 8px 5px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.enemy-kicker{font:9px monospace;letter-spacing:.08em;color:#d0a65d}
+.enemy-name{font:900 clamp(20px,6vw,27px) "Yu Mincho",serif;color:#f4d99d;text-shadow:2px 2px #692f2b;margin:5px 0}
+.enemy-desc{font-size:9px;line-height:1.4;color:#b7ad9d;min-height:25px}
+.enemy-core-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:7px}
+.core-stat{border:1px solid #514635;background:#11151b;padding:5px 2px;text-align:center;min-width:0}
+.core-stat small{display:block;font-size:8px;color:#c3aa7a}.core-stat b{display:block;font:700 clamp(14px,4vw,20px) Georgia,serif;color:#f3d78d;white-space:nowrap}
+.enemy-side-stats{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:4px}
+.enemy-side-stats>div{background:#25232a;border:1px solid #4e493e;padding:4px 5px;display:flex;align-items:baseline;gap:4px}
+.enemy-side-stats small{font-size:8px;color:#bba77e;margin-right:auto}.enemy-side-stats b{font:700 14px Georgia;color:#f3d78d}.enemy-side-stats i{font-style:normal;font-size:8px;color:#bba77e}
+.side-progress{margin-top:5px}.progress-label{font-size:8px;color:#bba77e;margin-bottom:3px}.bar{height:5px;background:#080a0f;border:1px solid #4d493e;border-radius:0}.bar i{background:linear-gradient(90deg,#9b4139,#e5b95c)}
+.panel{padding:8px;margin:7px 0}.head{font-family:monospace;font-size:11px;letter-spacing:.08em;margin-bottom:6px}.hint{font-size:9px}
+.arena{min-height:60px;border:1px dashed #776347;background:#0d1118;padding:7px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;color:#a99b80}
+.arena .card{width:48px;height:62px}
+.arena .glyph{font-size:26px}
+.arena-bottom{margin-top:4px}
+.score{font:700 24px Georgia;color:#f0d18a}
+.btnrow{gap:6px}.btn{padding:8px 9px;min-height:34px;font-size:11px}
+.hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:6px 3px;background:#0c1017;border:1px solid #4d473a;max-width:100%;margin:auto}
+.hand .card{width:100%;max-width:76px;aspect-ratio:5/6.5;min-width:0;justify-self:center;border:2px solid #b99a61;border-radius:2px;background:linear-gradient(145deg,#f1dfb7,#bca47a);color:#211c1b;box-shadow:3px 3px 0 #050609;position:relative}
+.hand .card .glyph{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(29px,7vw,42px);font-weight:900}
+.hand .card .card-value{background:#1c2028;color:#f4d78e;border:1px solid #b89a60;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font:700 11px Georgia;top:3px;left:3px}
+.hand .card.selected{transform:translateY(-7px);border-color:#ffdc80;box-shadow:0 0 0 2px #e6b74f,3px 5px 0 #050609;background:#fff0c9}
+.hand-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}.hand-actions .hint{margin-right:auto}
+.mini-action{padding:6px 8px;min-height:30px;font-size:9px}
+.compact-tools{display:grid;grid-template-columns:1fr;gap:8px}
+.compact-tools .items{display:flex;flex-wrap:wrap;gap:5px}
+.compact-tools .item{border:1px solid #6b583e;background:#25242a;padding:5px 7px;font-size:9px;color:#e7d5ae;max-width:100%;text-align:left}
+.log{font-size:10px;line-height:1.6;color:#d5c5a5}
+.card{border-radius:2px!important}
+.splash{background:#0b0e14!important}
+.splash-content{border:1px solid #806747!important;border-radius:2px!important;background:#151922eF!important;box-shadow:5px 5px 0 #050609!important}
+.enter-btn{border-radius:2px!important;font-family:monospace!important;letter-spacing:.1em}
+.modal{border-radius:3px!important;background:#171b23!important;border:1px solid #98764d!important;box-shadow:5px 5px 0 #050609!important}
+.shop-grid,.offer{border-radius:2px!important}
+@media(max-width:390px){
+ .app{padding:6px 6px 18px}.enemy-panel{grid-template-columns:46% minmax(0,1fr)!important;padding:5px!important}
+ .enemy-visual{min-height:202px}.enemy-frame{height:202px}.enemy-art{max-height:202px}
+ .enemy-copy{padding:5px}.enemy-name{font-size:20px}.enemy-desc{font-size:8px}
+ .core-stat{padding:4px 1px}.core-stat small{font-size:7px}.core-stat b{font-size:13px}
+ .hand{gap:5px}.hand .card{max-width:70px}.hand .card .glyph{font-size:32px}
+}
 </style></head><body>
 <div class="splash" id="splash">
   <div class="splash-shade"></div>
@@ -202,9 +260,9 @@ body{background-attachment:scroll}
 <div class="battle-tools"><span id="modeLabel">幽世・先鋒</span><button class="topbtn" id="help" aria-label="遊び方">？</button></div>
 <div class="battle-header">
   <section class="enemy-panel panel">
-    <div class="enemy-visual"><img class="enemy-art" src="yokai.webp" alt="幽世の妖怪" fetchpriority="high"></div>
+    <div class="enemy-visual"><div class="enemy-frame"><img class="enemy-art" src="yokai.webp" alt="幽世の妖怪" fetchpriority="high"></div><div class="enemy-plate">BOSS / 幽世の妖</div></div>
     <div class="enemy-copy">
-      <div class="enemy-kicker" id="enemy-kicker">THE YOKAI · 先鋒</div>
+      <div class="enemy-kicker" id="enemy-kicker">幽世の試練 · 先鋒</div>
       <div class="enemy-name" id="enemy-name">餓鬼</div>
       <div class="enemy-desc" id="enemy-desc">文字の霊力に引き寄せられた妖怪。</div>
       <div class="enemy-core-stats">
@@ -212,13 +270,10 @@ body{background-attachment:scroll}
         <div class="core-stat"><small>獲得点</small><b id="score">0</b></div>
         <div class="core-stat"><small>残り手数</small><b id="hands">4</b></div>
       </div>
+      <div class="enemy-side-stats"><div><small>所持銭</small><b id="money">4</b><i>文</i></div><div><small>手札</small><b id="hn">8</b><i>枚</i></div></div>
+      <div class="side-progress"><div class="progress-label">試練の進捗</div><div class="bar"><i id="progress"></i></div></div>
     </div>
   </section>
-  <aside class="side-status">
-    <div class="side-stat"><small>所持銭</small><b id="money">4</b><span>文</span></div>
-    <div class="side-stat"><small>手札</small><b id="hn">8</b><span>枚</span></div>
-    <div class="side-progress"><div class="progress-label">試練の進捗</div><div class="bar"><i id="progress"></i></div></div>
-  </aside>
 </div>
 <div class="panel"><div class="head"><b>場</b><span class="hint" id="seln">0 / 4枚</span></div><div class="arena" id="arena">手札から漢字を選択してください</div><div class="arena-bottom"><span class="hint">今回の獲得点</span><strong class="score" id="last">0</strong></div><div class="btnrow"><button class="btn" id="play">✦ 出す</button><button class="btn secondary" id="clear">解除</button></div></div>
 <div class="panel"><div class="head"><b>手札 <span id="hn-label">8枚</span></b><span class="hint">タップで選択</span></div><div class="hand" id="hand"></div><div class="hand-actions"><span class="hint" id="redrawCount">引き直し 2/2</span><button class="mini-action" id="redraw">↻ 捨てて引く</button><button class="mini-action" id="sort" aria-label="整列">⇅</button><button class="mini-action" id="transform">変換</button><button class="mini-action" id="upgrade">強化</button><button class="mini-action" id="draw">＋補充</button></div></div>
@@ -241,8 +296,15 @@ const WORDS=[['日月',45],['火山',42],['山川',35],['花火',58],['雨水',4
 DATA.push(
 ['空',8,'穴','工'],['海',9,'氵','毎'],['波',8,'氵','皮'],['雪',11,'雨','ヨ'],['雲',12,'雨','云'],['雷',13,'雨','田'],['島',10,'山','鳥'],['浜',10,'氵','兵'],['池',6,'氵','也'],['湖',12,'氵','胡'],['橋',16,'木','喬'],['道',12,'辶','首'],['駅',14,'馬','尺'],['町',7,'田','丁'],['村',7,'木','寸'],['家',10,'宀','豕'],['室',9,'宀','至'],['門',8,'門','門'],['寺',6,'土','寸'],['社',7,'礻','土'],['寺',6,'土','寸'],['夜',8,'夕','亠'],['朝',12,'月','十'],['昼',9,'日','尺'],['夕',3,'夕','夕'],['春',9,'日','三'],['夏',10,'夂','頁'],['秋',9,'禾','火'],['冬',5,'冫','夂'],['雪',11,'雨','ヨ'],['星',9,'日','生'],['雫',11,'雨','下'],['声',7,'士','尸'],['歌',14,'欠','可'],['舞',15,'舛','無'],['刀',2,'刀','刀'],['弓',3,'弓','弓'],['矢',5,'矢','矢'],['盾',9,'目','十'],['剣',10,'刂','佥'],['武',8,'止','弋'],['戦',13,'戈','単'],['忍',7,'心','刃'],['侍',8,'亻','寺'],['鬼',10,'鬼','鬼'],['妖',7,'女','夭'],['怪',8,'忄','圣'],['魔',21,'麻','鬼'],['神',9,'礻','申'],['仏',4,'亻','厶'],['塔',12,'土','荅'],['城',9,'土','成'],['宝',8,'宀','玉'],['鏡',19,'金','竟'],['珠',10,'王','朱'],['薬',16,'艹','楽'],['毒',8,'母','毋'],['命',8,'口','令'],['運',12,'辶','軍'],['縁',15,'糸','彖'],['罪',13,'罒','非'],['影',15,'彡','景'],['夢',13,'夕','艹'],['魂',14,'鬼','云'],['霊',15,'雨','巫'],['闇',17,'門','音'],['光',6,'儿','小'],['翼',17,'羽','異'],['羽',6,'羽','羽'],['雌',14,'隹','此'],['雄',12,'隹','厷'],['虎',8,'虍','儿'],['狼',10,'犭','良'],['狐',8,'犭','瓜'],['熊',14,'灬','能'],['蛇',11,'虫','它'],['竜',10,'竜','竜'],['馬',10,'馬','馬'],['鹿',11,'鹿','鹿'],['猿',13,'犭','袁'],['猟',11,'犭','巤'],['岸',8,'山','干'],['辺',5,'辶','刀'],['頂',11,'頁','丁'],['奥',12,'大','米'],['河',8,'氵','可'],['流',10,'氵','㐬'],['銀',14,'金','艮'],['星',9,'日','生'],['光',6,'儿','小'],['白',5,'白','白'],['黒',11,'黒','黒'],['紅',9,'糸','工'],['葉',12,'艹','世'],['原',10,'厂','白'],['草',9,'艹','早'],['園',13,'囗','袁'],['伝',6,'亻','云'],['説',14,'言','兑'],['起',10,'走','己'],['死',6,'歹','匕'],['回',6,'囗','口'],['生',5,'生','生'],['食',9,'食','食'],['弱',10,'弓','羽'],['強',11,'弓','虫'],['肉',6,'肉','肉'],['剣',10,'刂','佥'],['火',4,'火','火'],['石',5,'石','口'],['心',4,'心','心']
 );
+DATA.push(
+['弥',8,'弓','尔'],['祈',8,'礻','斤'],['願',19,'頁','原'],['誓',14,'言','折'],['約',9,'糸','勺'],['束',7,'木','口'],['結',12,'糸','吉'],['解',13,'角','刀'],['禁',13,'示','林'],['術',11,'行','朮'],['法',8,'氵','去'],['陣',10,'阝','車'],['符',11,'竹','付'],['札',5,'木','乙'],['剛',10,'刂','岡'],['柔',9,'木','矛'],['烈',10,'灬','列'],['覇',19,'雨','革'],['王',4,'王','王'],['将',10,'寸','爿'],['兵',7,'八','丘'],['将',10,'寸','爿'],['陸',11,'阝','坴'],['空',8,'穴','工'],['宙',8,'宀','由'],['界',9,'田','介'],['境',14,'土','竟'],['鏡',19,'金','竟'],['刃',3,'刀','刀'],['牙',4,'牙','牙'],['爪',4,'爪','爪'],['獣',16,'犭','単'],['狼',10,'犭','良'],['鴉',15,'鳥','牙'],['鷹',24,'鳥','鳥'],['蛍',11,'虫','光'],['蝶',15,'虫','枼'],['蛾',13,'虫','我'],['蟲',18,'虫','虫'],['毒',8,'母','毋'],['棘',12,'朿','朿'],['朧',20,'月','龍'],['霞',17,'雨','叚'],['霧',19,'雨','務'],['凪',6,'几','止'],['嵐',12,'山','風'],['渦',12,'氵','咼'],['潮',15,'氵','朝'],['湊',12,'氵','奏'],['澄',15,'氵','登'],['淵',11,'氵','深'],['凍',10,'冫','東'],['錆',16,'金','青'],['鋼',16,'金','岡'],['鉄',13,'金','失'],['銅',14,'金','同'],['鐘',20,'金','童'],['鏃',19,'金','族'],['砕',9,'石','卒'],['礎',18,'石','楚'],['晶',12,'日','日'],['暁',12,'日','尭'],['曙',17,'日','署'],['暦',14,'日','厂'],['冥',10,'冖','日'],['幽',9,'山','幺'],['冥',10,'冖','日'],['禍',13,'礻','咼'],['福',13,'礻','畐'],['祓',10,'礻','犮'],['禊',14,'礻','契'],['祭',11,'示','又'],['祠',9,'礻','司'],['塵',14,'土','鹿'],['骸',16,'骨','亥'],['屍',9,'尸','死'],['冑',9,'冂','由'],['鎧',18,'金','豈'],['槍',14,'木','倉'],['矛',5,'矛','矛'],['戟',12,'戈','十'],['盾',9,'目','十'],['鎖',18,'金','巣'],['鎌',18,'金','兼'],['斬',11,'斤','車'],['裂',12,'衣','列'],['閃',10,'門','人'],['瞬',18,'目','舜'],['耀',20,'羽','光'],['煌',13,'火','皇'],['燐',16,'火','粦'],['焔',11,'火','臽'],['燭',17,'火','蜀'],['灼',7,'火','勺'],['燦',17,'火','粲'],['咆',8,'口','包'],['哮',10,'口','孝'],['吼',7,'口','孔'],['咒',8,'口','兄'],['唄',10,'口','貝'],['喰',12,'口','食'],['哭',10,'口','犬'],['嗤',13,'口','蚩'],['謎',16,'言','迷'],['詠',12,'言','永'],['詩',13,'言','寺'],['詞',12,'言','司'],['譜',19,'言','普'],['謡',16,'言','遥'],['詛',12,'言','且'],['讐',23,'言','隹'],['呪',8,'口','兄'],['縛',16,'糸','尃'],['繭',18,'糸','虫'],['綴',14,'糸','叕'],['絆',11,'糸','半'],['紋',10,'糸','文'],['紺',11,'糸','甘'],['綺',14,'糸','奇'],['羅',19,'罒','維'],['錬',16,'金','東'],['鍛',17,'金','段'],['鋭',15,'金','兌'],['斧',8,'斤','父'],['槌',13,'木','追'],['杭',8,'木','亢'],['椿',13,'木','春'],['楓',13,'木','風'],['榊',13,'木','神'],['檜',17,'木','會'],['梟',11,'木','鳥'],['樹',16,'木','尌'],['藤',18,'艹','滕'],['葛',12,'艹','曷'],['蓮',13,'艹','連'],['菫',11,'艹','堇'],['葵',12,'艹','癸'],['蘭',19,'艹','闌'],['薫',16,'艹','熏'],['茜',9,'艹','西'],['萩',12,'艹','秋'],['椿',13,'木','春'],['鶴',21,'鳥','隺'],['鷺',24,'鳥','路'],['鯉',18,'魚','里'],['鮫',17,'魚','交'],['鯨',19,'魚','京'],['鰐',20,'魚','咢'],['蛸',13,'虫','肖'],['鯛',19,'魚','周'],['鯖',16,'魚','青'],['鮭',17,'魚','圭'],['鰯',21,'魚','弱'],['狐',8,'犭','瓜'],['狸',10,'犭','里'],['獅',13,'犭','師'],['豹',10,'豸','勺'],['鳳',14,'鳥','凡'],['凰',11,'几','皇'],['麒麟',23,'鹿','其'],['一',1,'一','一'],['二',2,'二','二'],['三',3,'一','二'],['四',5,'囗','儿'],['五',4,'二','乂'],['六',4,'八','乂'],['七',2,'一','乙'],['八',2,'八','八'],['九',2,'乙','乙'],['十',2,'十','十'],['百',6,'白','一'],['千',3,'十','丿'],['万',3,'一','勹'],['億',15,'亻','意'],['兆',6,'儿','儿'],['全',6,'入','王'],['無',12,'灬','无'],['不',4,'一','丿'],['必',5,'心','丿'],['真',10,'目','𠆢'],['善',12,'口','羊'],['悪',11,'心','亜'],['正',5,'止','一'],['邪',8,'阝','牙'],['勝',12,'力','朕'],['敗',11,'攵','貝'],['速',10,'辶','束'],['遅',12,'辶','尸'],['強',11,'弓','虫'],['弱',10,'弓','羽'],['高',10,'高','高'],['低',7,'亻','氐'],['新',13,'斤','亲'],['古',5,'口','十'],['長',8,'長','長'],['短',12,'矢','豆'],['深',11,'氵','罙'],['浅',9,'氵','戋'],['近',7,'辶','斤'],['遠',13,'辶','袁'],['生',5,'生','生'],['死',6,'歹','匕'],['学',8,'子','冖'],['校',10,'木','交'],['国',8,'囗','玉'],['民',5,'氏','氏'],['和',8,'禾','口'],['乱',7,'乙','舌'],['夢',13,'夕','艹']
+);
 WORDS.push(
 ['海岸',78],['海辺',72],['海風',82],['青海',75],['山道',65],['山頂',72],['山寺',70],['山奥',68],['川辺',62],['河川',75],['大河',68],['小雨',48],['大雪',72],['雷雨',88],['風雪',84],['春風',76],['秋風',76],['冬空',72],['夏空',72],['夕日',52],['朝日',56],['月夜',70],['星月',68],['星雲',82],['流星',90],['銀河',110],['天体',82],['天地',58],['地図',62],['世界',92],['異界',105],['幽霊',110],['亡霊',105],['妖怪',115],['鬼火',100],['魔力',95],['神社',92],['寺院',90],['鳥居',90],['神話',100],['伝説',110],['英雄',105],['勇者',95],['武士',90],['剣士',88],['忍者',95],['刀剣',90],['弓矢',70],['火炎',50],['炎上',62],['火花',62],['火柱',75],['水面',65],['水鏡',88],['氷雨',68],['氷河',95],['木陰',58],['森林',72],['竹林',65],['花園',80],['花弁',72],['花鳥',76],['草原',82],['紅葉',85],['桜花',88],['白雪',78],['黒雲',82],['青龍',120],['白虎',110],['朱雀',115],['玄武',115],['四神',120],['魂魄',120],['心眼',85],['精神',80],['生命',90],['運命',95],['宿命',100],['因果',90],['輪廻',110],['永遠',95],['無限',100],['真実',85],['虚無',92],['希望',78],['絶望',90],['夢幻',105],['幻影',100],['残影',92],['影法師',125],['百鬼夜行',220],['花鳥風月',180],['風林火山',190],['森羅万象',240],['一心不乱',180],['起死回生',190],['電光石火',200],['弱肉強食',210],['以心伝心',190],['千変万化',210],['神出鬼没',220],['温故知新',190],['天衣無縫',200],['明鏡止水',210]
+);
+
+WORDS.push(
+['祈願',95],['願望',92],['誓約',100],['約束',78],['結界',120],['法陣',110],['護符',100],['呪符',105],['呪術',115],['禁術',125],['秘術',120],['忍術',105],['剣術',105],['剣豪',110],['武将',95],['将軍',105],['軍勢',90],['兵法',100],['戦陣',95],['決戦',105],['烈火',90],['火焔',92],['業火',115],['炎獄',125],['雷鳴',100],['雷神',115],['風神',115],['水神',115],['龍王',130],['竜王',125],['鬼神',130],['鬼門',110],['妖狐',110],['白狐',105],['黒狼',105],['天狗',110],['大蛇',110],['百鬼',125],['夜叉',120],['餓鬼',100],['羅刹',135],['魑魅',140],['魍魎',145],['幽世',130],['幽玄',120],['黄泉',125],['冥界',130],['冥府',135],['霊魂',110],['魂魄',120],['怨念',105],['呪怨',125],['怨霊',130],['亡骸',110],['骸骨',100],['屍鬼',120],['血盟',110],['血判',95],['斬撃',100],['一閃',110],['瞬閃',125],['閃光',90],['光芒',100],['残光',90],['月影',82],['月蝕',105],['日蝕',105],['天啓',115],['神託',120],['神域',125],['聖域',120],['結晶',100],['宝珠',105],['霊珠',120],['魔石',110],['呪石',115],['金剛',110],['鋼鉄',95],['鉄壁',95],['不屈',100],['不死',105],['不滅',115],['再生',90],['輪廻転生',220],['因果応報',210],['諸行無常',220],['花鳥風月',180],['森羅万象',240],['百花繚乱',220],['疾風迅雷',220],['一騎当千',210],['天下無双',230],['電光石火',200],['明鏡止水',210],['天変地異',220],['魑魅魍魎',260],['神出鬼没',220],['起死回生',190],['一刀両断',200],['百戦錬磨',220],['勇猛果敢',210],['大胆不敵',210],['千紫万紅',220],['桜花爛漫',220],['雪月風花',220],['竜虎相搏',220],['風雲急告',200],['雲外蒼天',210],['天衣無縫',200],['以心伝心',190],['温故知新',190],['弱肉強食',210],['自業自得',190],['因縁',90],['宿縁',100],['深淵',110],['混沌',120],['虚空',100],['無明',110],['無常',95],['永劫',115],['刹那',105],['泡沫',100],['幻夢',110],['夢幻',105],['夢想',90],['残夢',95],['悪夢',100],['吉兆',90],['凶兆',95],['天命',105],['宿命',100],['運命',95],['奇跡',110],['神秘',100],['神秘',100],['秘宝',110],['宝物',85],['古文書',125],['禁書',110],['魔導書',145],['妖刀',125],['聖剣',125],['魔剣',135],['神器',130],['神剣',135],['霊刀',130],['鬼哭',120],['咆哮',105],['雄叫',90],['咒詛',125],['封印',110],['解放',100],['解呪',115],['浄化',100],['退魔',110],['破邪',110],['討伐',100],['鎮魂',115],['鎮守',105],['守護',100],['加護',95],['祝福',95],['祟神',125],['荒神',125],['荒魂',120],['和魂',110],['御霊',120],['神楽',100],['祭礼',95],['神域',125],['境界',100],['異境',105],['異界',105],['魔境',120],['秘境',110],['桃源',110],['仙境',115],['仙人',100],['不老',90],['長寿',85],['不滅',115],['再臨',100],['降臨',110],['顕現',115],['覚醒',105],['超越',110],['昇華',105]
 );
 
 
@@ -256,7 +318,18 @@ function log(t){S.log.push(t);if(S.log.length>60)S.log.shift()}
 function save(){try{localStorage.setItem('jisen-v10',JSON.stringify(S));localStorage.setItem('jisen-meta',JSON.stringify(S.meta))}catch(e){}}
 function load(){try{let x=JSON.parse(localStorage.getItem('jisen-v10'))||JSON.parse(localStorage.getItem('jisen-v09'))||JSON.parse(localStorage.getItem('jisen-v07'))||JSON.parse(localStorage.getItem('jisen-v06'))||JSON.parse(localStorage.getItem('jisen-v05'))||JSON.parse(localStorage.getItem('jisen-v04'))||JSON.parse(localStorage.getItem('jisen-v03'));let m=JSON.parse(localStorage.getItem('jisen-meta'))||{wins:0,best:0,unlocked:[],runs:0};if(x&&x.deck&&x.hand){S=x;S.meta=m;S.redraws=Number.isFinite(S.redraws)?S.redraws:2;S.selection=Array.isArray(S.selection)?S.selection:S.hand.filter(c=>c.sel).map(c=>c.id);S.hand.forEach(c=>c.sel=S.selection.includes(c.id));return true}S={meta:m};return false}catch(e){return false}}
 function draw(n,trigger=true){let got=0;while(n-->0&&S.hand.length<8){if(!S.deck.length){S.deck=shuffle(S.discard);S.discard=[]}if(!S.deck.length)break;S.hand.push(S.deck.pop());got++}if(trigger&&got&&S.items.some(i=>i.effect==='drawCash')&&S.drawCash<2){S.money++;S.drawCash++;log('雲錦：補充で+1銭')}return got}
-function newRun(){let start=['日','月','火','水','木','土','山','川','人','口','手','心','力','目','雨','花','空','星','炎','氷'];let meta=S?.meta||{wins:0,best:0,unlocked:[],runs:0};meta.runs++;S={meta,round:1,target:500,score:0,hands:4,money:4,redraws:2,deck:shuffle(start.map(k=>make(DATA.find(d=>d[0]===k)))),hand:[],discard:[],items:[],cons:[],maxItems:5,maxCons:2,log:[],selection:[],last:0,nextMult:false,nextWord:0,drawCash:0,shop:null,endless:false};draw(8,false);save();render()}
+function buildStarterDeck(){
+ const locked=new Set(['龍','鬱']);
+ const common=DATA.filter(d=>(d[4]||0)===0&&!locked.has(d[0])),rare=DATA.filter(d=>(d[4]||0)===1&&(!locked.has(d[0])||S.meta.unlocked.includes(d[0]))),legend=DATA.filter(d=>(d[4]||0)>=2&&(!locked.has(d[0])||S.meta.unlocked.includes(d[0])));
+ let pool=shuffle(common).slice(0,18);
+ pool.push(...shuffle(rare).slice(0,4));
+ if(legend.length&&Math.random()<.35)pool.push(shuffle(legend)[0]);
+ while(pool.length<24)pool.push(common[Math.floor(Math.random()*common.length)]);
+ // Add a small chance of a duplicate to create pair-based builds.
+ if(Math.random()<.65){let d=pool[Math.floor(Math.random()*pool.length)];pool[Math.floor(Math.random()*pool.length)]=d}
+ return shuffle(pool.map(d=>make(d)));
+}
+function newRun(){let meta=S?.meta||{wins:0,best:0,unlocked:[],runs:0};meta.runs++;S={meta,round:1,target:500,score:0,hands:4,money:4,redraws:2,deck:[],hand:[],discard:[],items:[],cons:[],maxItems:5,maxCons:2,log:[],selection:[],last:0,nextMult:false,nextWord:0,drawCash:0,shop:null,endless:false};S.deck=buildStarterDeck();draw(8,false);save();render()}
 function getWords(cs){
 // 1枚の漢字カードを複数の熟語で共有できる。例：空・手・札 → 空手／手札。
 let counts={};cs.forEach(c=>counts[c.k]=(counts[c.k]||0)+1);let seen=new Set(),out=[];

@@ -145,6 +145,46 @@ body{background-attachment:scroll}
 .clear-reward{text-align:center;border-block:1px solid #92764a;padding:10px;color:#cdbb96}.clear-reward b{font-size:20px;color:#f1d18a;margin-left:8px}
 .unlock-note{text-align:center;font-size:11px;color:#dfc17f}
 @media(max-width:390px){.app{padding-left:8px;padding-right:8px}.hand{gap:3px}.hand .card{max-width:64px}.hand .card .glyph{font-size:31px}.enemy-panel{grid-template-columns:1fr 58px}.enemy-art{width:58px;height:58px}.mini-action{padding:4px 6px}.compact-tools .item{font-size:7px}}
+
+/* Beta 1.1 layout: enemy on the left, status on the right */
+.battle-tools{display:flex;justify-content:space-between;align-items:center;height:18px;margin:0 2px 5px;color:#c7aa70;font-size:10px;letter-spacing:.16em}
+.battle-header{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(76px,.72fr);gap:7px;margin:4px 0 7px;align-items:stretch}
+.enemy-panel{display:grid;grid-template-columns:43% 57%;gap:4px;min-height:190px;margin:0;padding:8px;background:linear-gradient(120deg,#211a17,#30211d 75%,#1b1715);border:1px solid #806044;border-radius:13px;overflow:hidden}
+.enemy-visual{display:flex;align-items:center;justify-content:center;min-width:0;position:relative}
+.enemy-art{width:100%;height:100%;max-height:205px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 9px #000b)}
+.enemy-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;position:relative;z-index:1}
+.enemy-kicker{font:9px Georgia,serif;letter-spacing:.12em;color:#c9a66c;line-height:1.3}
+.enemy-name{font:700 clamp(17px,4.5vw,23px) "Yu Mincho","Hiragino Mincho ProN",serif;color:#f0d7ad;margin:4px 0}
+.enemy-desc{font-size:9px;color:#c5b79f;line-height:1.35}
+.enemy-core-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:9px}
+.core-stat{border-top:1px solid #9b7b4c;padding:5px 2px 2px;text-align:center;min-width:0}
+.core-stat small{display:block;color:#bcae91;font-size:8px;white-space:nowrap}
+.core-stat b{display:block;color:#f0d28b;font:700 clamp(12px,3.3vw,18px Georgia,serif);overflow-wrap:anywhere}
+.side-status{display:flex;flex-direction:column;gap:6px;min-width:0}
+.side-stat{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;padding:7px 8px;border:1px solid #695638;border-radius:9px;background:linear-gradient(145deg,#2b251d,#1c1a17)}
+.side-stat small{grid-column:1/-1;color:#bcae91;font-size:9px}
+.side-stat b{font:700 20px Georgia,serif;color:#f0d28b}
+.side-stat span{font-size:9px;color:#bcae91}
+.side-progress{padding:7px 6px;border:1px solid #695638;border-radius:9px;background:#211d18}
+.progress-label{font-size:8px;color:#bcae91;margin-bottom:5px}
+.side-progress .bar{height:5px}
+.stats{display:none!important}
+.battle-header+.bar{display:none}
+.compact-tools{margin:7px 0;padding:9px 10px;display:grid;grid-template-columns:1fr;gap:9px}
+.compact-tools .head{margin:0 0 5px}
+.compact-tools .items{display:flex;flex-wrap:wrap;gap:5px}
+.compact-tools .item{font-size:10px;padding:6px 8px;max-width:100%}
+@media(max-width:390px){
+ .battle-header{grid-template-columns:minmax(0,1.55fr) minmax(70px,.7fr);gap:5px}
+ .enemy-panel{min-height:174px;padding:6px;grid-template-columns:40% 60%}
+ .enemy-art{max-height:180px}
+ .enemy-desc{font-size:8px}
+ .enemy-core-stats{gap:1px;margin-top:6px}
+ .core-stat small{font-size:7px}
+ .side-stat{padding:5px 6px}
+ .side-stat b{font-size:17px}
+ .side-progress{padding:6px 5px}
+}
 </style></head><body>
 <div class="splash" id="splash">
   <div class="splash-shade"></div>
@@ -159,12 +199,33 @@ body{background-attachment:scroll}
   </div>
 </div>
 <div class="app" id="gameApp">
-<div class="battle-tools"><span id="modeLabel">ROUND 1</span><button class="topbtn" id="help" aria-label="遊び方">？</button></div>
-<div class="enemy-panel panel"><div class="enemy-copy"><div class="enemy-kicker" id="enemy-kicker">THE YOKAI · ROUND 1</div><div class="enemy-name" id="enemy-name">幽世の気配</div><div class="enemy-desc" id="enemy-desc">文字を喰らうものが、闇の奥でこちらを見ている。</div></div><img class="enemy-art" src="yokai.webp" alt="幽世の妖怪" fetchpriority="high"></div>
-<div class="stats"><div class="stat"><small>目標点</small><b id="target">500</b></div><div class="stat"><small>獲得点</small><b id="score">0</b></div><div class="stat"><small>残り手数</small><b id="hands">4</b></div><div class="stat"><small>所持銭</small><b id="money">4</b></div><div class="stat"><small>手札</small><b id="hn">8</b></div></div><div class="bar"><i id="progress"></i></div>
-<div class="panel compact-tools"><div><div class="head"><b>護符・道具</b><span class="hint" id="icap">0 / 5</span></div><div class="items" id="items"></div></div><div><div class="head secondary-head"><b>消耗品</b><span class="hint" id="ccap">0 / 2</span></div><div class="items" id="cons"></div></div></div>
-<div class="panel"><div class="head"><b>手札 <span id="hn-label">8枚</span></b><span class="hint">タップで選択</span></div><div class="hand" id="hand"></div><div class="hand-actions"><span class="hint" id="redrawCount">引き直し 2/2</span><button class="mini-action" id="redraw">↻ 捨てて引く</button><button class="mini-action" id="sort" aria-label="整列">⇅</button><button class="mini-action" id="transform">変換</button><button class="mini-action" id="upgrade">強化</button><button class="mini-action" id="draw">＋補充</button></div></div>
+<div class="battle-tools"><span id="modeLabel">幽世・先鋒</span><button class="topbtn" id="help" aria-label="遊び方">？</button></div>
+<div class="battle-header">
+  <section class="enemy-panel panel">
+    <div class="enemy-visual"><img class="enemy-art" src="yokai.webp" alt="幽世の妖怪" fetchpriority="high"></div>
+    <div class="enemy-copy">
+      <div class="enemy-kicker" id="enemy-kicker">THE YOKAI · 先鋒</div>
+      <div class="enemy-name" id="enemy-name">餓鬼</div>
+      <div class="enemy-desc" id="enemy-desc">文字の霊力に引き寄せられた妖怪。</div>
+      <div class="enemy-core-stats">
+        <div class="core-stat"><small>目標点</small><b id="target">500</b></div>
+        <div class="core-stat"><small>獲得点</small><b id="score">0</b></div>
+        <div class="core-stat"><small>残り手数</small><b id="hands">4</b></div>
+      </div>
+    </div>
+  </section>
+  <aside class="side-status">
+    <div class="side-stat"><small>所持銭</small><b id="money">4</b><span>文</span></div>
+    <div class="side-stat"><small>手札</small><b id="hn">8</b><span>枚</span></div>
+    <div class="side-progress"><div class="progress-label">試練の進捗</div><div class="bar"><i id="progress"></i></div></div>
+  </aside>
+</div>
 <div class="panel"><div class="head"><b>場</b><span class="hint" id="seln">0 / 4枚</span></div><div class="arena" id="arena">手札から漢字を選択してください</div><div class="arena-bottom"><span class="hint">今回の獲得点</span><strong class="score" id="last">0</strong></div><div class="btnrow"><button class="btn" id="play">✦ 出す</button><button class="btn secondary" id="clear">解除</button></div></div>
+<div class="panel"><div class="head"><b>手札 <span id="hn-label">8枚</span></b><span class="hint">タップで選択</span></div><div class="hand" id="hand"></div><div class="hand-actions"><span class="hint" id="redrawCount">引き直し 2/2</span><button class="mini-action" id="redraw">↻ 捨てて引く</button><button class="mini-action" id="sort" aria-label="整列">⇅</button><button class="mini-action" id="transform">変換</button><button class="mini-action" id="upgrade">強化</button><button class="mini-action" id="draw">＋補充</button></div></div>
+<div class="panel compact-tools">
+  <div><div class="head"><b>護符・道具</b><span class="hint" id="icap">0 / 5</span></div><div class="items" id="items"></div></div>
+  <div><div class="head secondary-head"><b>消耗品</b><span class="hint" id="ccap">0 / 2</span></div><div class="items" id="cons"></div></div>
+</div>
 <div class="panel"><div class="head"><b>得点内訳</b><span class="hint">役・効果の発動履歴</span></div><div class="log" id="log">プレイすると内訳が表示されます。</div></div>
 <div class="panel"><div class="head"><b>幽世の記録</b><span class="hint">ランをまたいで保存</span></div><div class="hint" id="meta"></div></div>
 <div class="btnrow"><button class="btn secondary" id="save">保存</button><button class="btn red" id="reset">⏻ 終了</button></div></div>
@@ -270,7 +331,7 @@ $('next').onclick=()=>{close();S.round++;S.target=Math.ceil(S.target*1.65);S.sco
 function transform(){let c=selected()[0];if(!c)return say('変換するカードを1枚選択してください');let candidates=DATA.filter(d=>d[0]!==c.k&&Math.abs(d[1]-c.st)<=3&&(!c.rad||d[2]===c.rad||d[3]===c.part));if(!candidates.length)candidates=DATA.filter(d=>d[0]!==c.k&&Math.abs(d[1]-c.st)<=2);candidates=shuffle(candidates).slice(0,6);let html='<p>画数差±3を基本に、部首または構成要素が近い漢字を候補にします。変換には3銭必要です。</p><div class="shop" id="transgrid"></div>';modal('漢字変換',html);let g=$('transgrid');candidates.forEach(d=>{let b=document.createElement('button');b.innerHTML=`<b>${d[0]} · ${d[1]}画</b>基本点 ${d[1]}<br>部首 ${d[2]}`;b.disabled=S.money<3;b.onclick=()=>{S.money-=3;let n=make(d);n.id=c.id;n.sel=c.sel;S.hand[S.hand.findIndex(x=>x.id===c.id)]=n;save();close();render()};g.append(b)})}
 function upgrade(){let c=selected()[0];if(!c)return say('強化するカードを1枚選択してください');if(c.base>=c.st+15)return say('このカードの基本強化上限です');if(S.money<3)return say('銭が足りません');modal('漢字カード強化',`「${c.k}」の基本点を+3します。費用は3銭です。`,[['強化する',()=>{S.money-=3;c.base+=3;c.up=(c.up||0)+3;save();close();render()}]])}
 function useCons(i){let c=S.cons[i],target=selected()[0];if(['upgrade','remove'].includes(c.effect)&&!target)return say('対象カードを1枚選択してください');if(c.effect==='nextMult')S.nextMult=true;if(c.effect==='nextWord')S.nextWord+=100;if(c.effect==='upgrade'){target.base+=5;target.up=(target.up||0)+5}if(c.effect==='remove'){S.hand=S.hand.filter(x=>x.id!==target.id);S.deck=S.deck.filter(x=>x.id!==target.id);S.discard=S.discard.filter(x=>x.id!==target.id);S.selection=S.selection.filter(id=>id!==target.id)}if(c.effect==='redraw'){S.discard.push(...S.hand.map(x=>({...x,sel:false})));S.hand=[];S.selection=[];draw(6)}S.cons.splice(i,1);log(`${c.name}を使用`);save();render()}
-function render(){if(!S)return;const bossNames=['鬼火','山姥','大天狗'];const bossName=bossNames[(Math.floor(S.round/3)-1)%bossNames.length];$('modeLabel').textContent=`${S.endless?'ENDLESS · ':''}ROUND ${S.round}${S.round%3===0?' · '+bossName+' 襲来':''}`;const enemy=S.round%3===0?bossName:['餓鬼','夜叉','土蜘蛛'][Math.floor((S.round-1)/3)%3];$('enemy-kicker').textContent=`THE YOKAI · ROUND ${S.round}`;$('enemy-name').textContent=enemy;$('enemy-desc').textContent=S.round%3===0?'大妖が姿を現した。目標点を超え、これを退けよ。':'文字の霊力に引き寄せられた妖怪。次の試練が近い。';$('target').textContent=S.target.toLocaleString();$('score').textContent=S.score.toLocaleString();$('hands').textContent=S.hands;$('money').textContent=S.money;$('hn').textContent=S.hand.length;$('hn-label').textContent=S.hand.length+'枚';$('redrawCount').textContent=`引き直し ${S.redraws??2}/2`;$('progress').style.width=Math.min(100,S.score/S.target*100)+'%';$('last').textContent=S.last.toLocaleString();$('seln').textContent=selected().length+' / 4枚';$('hand').innerHTML='';S.hand.forEach(c=>{let b=document.createElement('button');b.className='card '+(c.sel?'selected ':'')+(c.rar===1?'rare':c.rar===2?'legend':'');b.innerHTML=`<span class="card-value">${c.base}</span>${c.rar?'<span class="rarity-mark">◆</span>':''}<span class="glyph">${c.k}</span>`;b.onclick=()=>{if(!c.sel&&selected().length>=4)return say('最大4枚です');c.sel=!c.sel;if(c.sel){S.selection.push(c.id)}else{S.selection=S.selection.filter(id=>id!==c.id)}render()};$('hand').append(b)});$('arena').innerHTML=selected().length?selected().map(c=>`<div class="card"><span class="card-value">${c.base}</span><span class="glyph">${c.k}</span></div>`).join(''):'手札から漢字を選択してください';
+function render(){if(!S)return;const bossNames=['鬼火','山姥','大天狗'];const bossName=bossNames[(Math.floor(S.round/3)-1)%bossNames.length];const ranks=['先鋒','中将','大将'];const rank=ranks[(S.round-1)%3];$('modeLabel').textContent=`幽世・${rank}${S.endless?' · 無窮':''}`;const enemy=S.round%3===0?bossName:['餓鬼','夜叉','土蜘蛛'][Math.floor((S.round-1)/3)%3];$('enemy-kicker').textContent=`幽世の試練 · ${rank}`;$('enemy-name').textContent=enemy;$('enemy-desc').textContent=S.round%3===0?'大妖が姿を現した。目標点を超え、これを退けよ。':'文字の霊力に引き寄せられた妖怪。次の試練が近い。';$('target').textContent=S.target.toLocaleString();$('score').textContent=S.score.toLocaleString();$('hands').textContent=S.hands;$('money').textContent=S.money;$('hn').textContent=S.hand.length;$('hn-label').textContent=S.hand.length+'枚';$('redrawCount').textContent=`引き直し ${S.redraws??2}/2`;$('progress').style.width=Math.min(100,S.score/S.target*100)+'%';$('last').textContent=S.last.toLocaleString();$('seln').textContent=selected().length+' / 4枚';$('hand').innerHTML='';S.hand.forEach(c=>{let b=document.createElement('button');b.className='card '+(c.sel?'selected ':'')+(c.rar===1?'rare':c.rar===2?'legend':'');b.innerHTML=`<span class="card-value">${c.base}</span>${c.rar?'<span class="rarity-mark">◆</span>':''}<span class="glyph">${c.k}</span>`;b.onclick=()=>{if(!c.sel&&selected().length>=4)return say('最大4枚です');c.sel=!c.sel;if(c.sel){S.selection.push(c.id)}else{S.selection=S.selection.filter(id=>id!==c.id)}render()};$('hand').append(b)});$('arena').innerHTML=selected().length?selected().map(c=>`<div class="card"><span class="card-value">${c.base}</span><span class="glyph">${c.k}</span></div>`).join(''):'手札から漢字を選択してください';
 $('items').innerHTML=S.items.length?S.items.map(i=>`<div class="item"><b>✦ ${i.name}</b>${i.desc}</div>`).join(''):'<span class="hint">護符なし</span>';$('icap').textContent=`${S.items.length}/${S.maxItems}`;$('cons').innerHTML=S.cons.length?S.cons.map((c,i)=>`<button class="item" data-c="${i}"><b>${c.name}</b>${c.desc}<br><small>◈ 使用</small></button>`).join(''):'<span class="hint">消耗品なし</span>';$('cons').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>useCons(+b.dataset.c));$('ccap').textContent=`${S.cons.length}/${S.maxCons}`;$('log').innerHTML=S.log.length?S.log.map(x=>`<div>${x}</div>`).join(''):'プレイすると内訳が表示されます。';$('meta').textContent=`クリア回数 ${S.meta.wins}回 / 最高到達ラウンド ${S.meta.best} / プレイ回数 ${S.meta.runs}回 / 恒久解放：${S.meta.unlocked.join('・')||'なし'}`;$('play').disabled=!selected().length;$('clear').disabled=!selected().length;$('redraw').disabled=!selected().length||(S.redraws??2)<=0;$('draw').disabled=S.hand.length>=8||(!S.deck.length&&!S.discard.length)}
 $('play').onclick=play;$('clear').onclick=()=>{S.hand.forEach(c=>c.sel=false);S.selection=[];render()};$('draw').onclick=()=>{let n=draw(8-S.hand.length);say(n+'枚補充');save();render()};$('redraw').onclick=redrawSelected;$('sort').onclick=()=>{S.hand.sort((a,b)=>a.st-b.st);render()};$('transform').onclick=transform;$('upgrade').onclick=upgrade;$('save').onclick=()=>{save();say('セーブしました')};$('reset').onclick=()=>modal('ランを終了','現在のランを終了して新しいランを開始しますか？',[['新しいラン',()=>{close();newRun()}]]);$('close').onclick=close;$('help').onclick=()=>modal('遊び方','<p>手札8枚から最大4枚の漢字を選び、タップした順番でプレイ。画数、同字、同画数、同部首、共通構成要素、熟語が重なって得点になります。</p><p>各ラウンド2回まで、選択した札を捨てて同じ枚数を引き直せます。カード左上の数値は画数と同じ基本点です。別枠の画数ボーナスは、出した漢字の総画数÷2（小数点以下切り捨て）です。達成・撃破演出の後、ショップに進みます。ショップは各カテゴリ1品ずつ、最大3品です。目標達成後はショップでアイテム・漢字・消耗品を購入できます。漢字は追加または手札と交換できます。カード変換・強化は手札で対象を選択して操作します。</p><p>3ラウンドごとはボスラウンド（目標点が通常より高い設定）。ラウンドを重ね続けるエンドレス進行です。恒久アンロックはクリア回数に応じて追加されます。</p><p>辞書・部首・構成要素は試験データで、完全収録ではありません。</p>');
 if(!load())newRun();else render();$('enterGame').onclick=()=>{$('splash').style.display='none';$('gameApp').classList.add('entered')};if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

@@ -105,6 +105,46 @@ body{background-attachment:scroll}
 @media(min-width:700px){.enemy-panel{grid-template-columns:1fr 150px}.enemy-art{width:150px;height:130px}}
 .entered .top{display:none}
 
+
+/* Beta 1.0 layout pass */
+.battle-tools{display:flex;justify-content:space-between;align-items:center;height:20px;margin:0 2px 4px;color:#bca779;font-size:9px;letter-spacing:.16em}
+.app.entered{padding-top:4px}
+.enemy-panel{min-height:66px;margin:4px 0 5px;padding:5px 8px;grid-template-columns:minmax(0,1fr) 64px}
+.enemy-art{width:64px;height:62px;object-fit:contain}
+.enemy-kicker{font-size:8px;letter-spacing:.12em}.enemy-name{font-size:16px;margin:0}.enemy-desc{font-size:9px;line-height:1.25}
+.stats{gap:3px;margin:4px 0}.stat{padding:4px 1px;min-height:43px}.stat small{font-size:8px}.stat b{font-size:14px}
+.bar{height:4px;margin:4px 0}
+.compact-tools{display:flex;gap:6px;margin:5px 0;padding:5px 6px}.compact-tools>div{flex:1;min-width:0}.compact-tools .head{margin:0 0 3px;font-size:10px}.compact-tools .items{display:flex;gap:3px;min-height:20px;flex-wrap:wrap}.compact-tools .item{font-size:8px;padding:3px 5px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.compact-tools .item b{font-size:8px}
+.panel{margin:5px 0;padding:8px}.panel .head{margin-bottom:5px}
+.hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:3px;max-width:440px;margin:auto}
+.hand .card{width:100%;max-width:72px;justify-self:center;aspect-ratio:5/6.2;min-width:0;padding:3px}
+.hand .card .glyph{font-size:clamp(30px,7vw,39px)}
+.hand .card-value{width:21px;height:21px;font-size:11px;top:3px;left:3px}
+.hand-actions{display:flex;align-items:center;gap:4px;margin-top:5px;flex-wrap:wrap}
+.hand-actions .hint{font-size:9px;margin-right:auto}
+.mini-action{border:1px solid #806c48;background:#30291f;color:#ead8ae;border-radius:6px;padding:5px 7px;font-size:9px;min-height:28px}
+.mini-action:disabled{opacity:.35}
+.arena{min-height:48px;padding:5px;gap:5px}
+.arena .card{width:54px;height:67px}
+.arena-bottom{display:flex;justify-content:space-between;align-items:center;margin:2px 0}
+#last{font-size:23px}
+.btnrow{gap:6px;margin-top:5px}.btn{min-height:34px;padding:7px 10px;font-size:11px}
+.log{font-size:10px;max-height:120px;overflow:auto}
+#meta{font-size:9px;line-height:1.35}
+.modal{max-height:78dvh;overflow:auto;padding:12px}
+.shop-intro{padding:6px 8px;margin:4px 0}.shop-intro small{display:none}
+.shop-balance{margin:4px 0 7px;font-size:11px}
+.shop-section{margin:5px 0}.shop-section-title{font-size:10px;margin-bottom:3px}
+.shop{display:grid;grid-template-columns:1fr;gap:5px}
+.shop button{min-height:52px;padding:6px 9px;text-align:left;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:2px 8px}
+.shop button b{font-size:12px;grid-column:1;grid-row:1}.shop button .shop-desc{font-size:9px;grid-column:1;grid-row:2}
+.shop button .shop-cost{font-size:10px;grid-column:2;grid-row:1/3;align-self:center}
+.shop-footer{position:sticky;bottom:0;background:#211c17;padding-top:6px}
+.clear-stamp{width:66px;height:66px;margin:14px auto;border:2px solid #d2b36f;color:#f0d28b;background:#4a2420;display:grid;place-items:center;font:36px serif;transform:rotate(45deg)}
+.clear-message{text-align:center;color:#f2dfb9;font:15px serif;margin:18px 0}
+.clear-reward{text-align:center;border-block:1px solid #92764a;padding:10px;color:#cdbb96}.clear-reward b{font-size:20px;color:#f1d18a;margin-left:8px}
+.unlock-note{text-align:center;font-size:11px;color:#dfc17f}
+@media(max-width:390px){.app{padding-left:8px;padding-right:8px}.hand{gap:3px}.hand .card{max-width:64px}.hand .card .glyph{font-size:31px}.enemy-panel{grid-template-columns:1fr 58px}.enemy-art{width:58px;height:58px}.mini-action{padding:4px 6px}.compact-tools .item{font-size:7px}}
 </style></head><body>
 <div class="splash" id="splash">
   <div class="splash-shade"></div>
@@ -119,12 +159,12 @@ body{background-attachment:scroll}
   </div>
 </div>
 <div class="app" id="gameApp">
-<div class="top"><div><div class="logo">字閃</div><div class="sub">文字幽世</div></div><div><span class="hint" id="modeLabel">ROUND 1</span> <button class="topbtn" id="help">？</button></div></div>
+<div class="battle-tools"><span id="modeLabel">ROUND 1</span><button class="topbtn" id="help" aria-label="遊び方">？</button></div>
 <div class="enemy-panel panel"><div class="enemy-copy"><div class="enemy-kicker" id="enemy-kicker">THE YOKAI · ROUND 1</div><div class="enemy-name" id="enemy-name">幽世の気配</div><div class="enemy-desc" id="enemy-desc">文字を喰らうものが、闇の奥でこちらを見ている。</div></div><img class="enemy-art" src="yokai.webp" alt="幽世の妖怪" fetchpriority="high"></div>
-<div class="stats"><div class="stat"><small>目標点</small><b id="target">500</b></div><div class="stat"><small>獲得点</small><b id="score">0</b></div><div class="stat"><small>残り手数</small><b id="hands">4</b></div><div class="stat"><small>所持銭</small><b id="money">4</b></div><div class="stat"><small>手札</small><b id="hn">6</b></div></div><div class="bar"><i id="progress"></i></div>
+<div class="stats"><div class="stat"><small>目標点</small><b id="target">500</b></div><div class="stat"><small>獲得点</small><b id="score">0</b></div><div class="stat"><small>残り手数</small><b id="hands">4</b></div><div class="stat"><small>所持銭</small><b id="money">4</b></div><div class="stat"><small>手札</small><b id="hn">8</b></div></div><div class="bar"><i id="progress"></i></div>
 <div class="panel compact-tools"><div><div class="head"><b>護符・道具</b><span class="hint" id="icap">0 / 5</span></div><div class="items" id="items"></div></div><div><div class="head secondary-head"><b>消耗品</b><span class="hint" id="ccap">0 / 2</span></div><div class="items" id="cons"></div></div></div>
-<div class="panel"><div class="head"><b>場</b><span class="hint" id="seln">0 / 4枚</span></div><div class="arena" id="arena">手札から漢字を選択してください</div><div class="head" style="margin-top:8px"><span class="hint">今回の獲得点</span><strong class="score" id="last">0</strong></div><div class="btnrow"><button class="btn" id="play">✦ 出す</button><button class="btn secondary" id="clear">解除</button></div></div>
-<div class="panel"><div class="head"><b>手札</b><span class="hint">タップで選択・解除</span></div><div class="hand" id="hand"></div><div class="btnrow"><button class="btn secondary" id="draw">＋ 補充</button><button class="btn secondary" id="sort">⇅ 整列</button><button class="btn secondary" id="transform">変換</button><button class="btn secondary" id="upgrade">強化</button></div></div>
+<div class="panel"><div class="head"><b>手札 <span id="hn-label">8枚</span></b><span class="hint">タップで選択</span></div><div class="hand" id="hand"></div><div class="hand-actions"><span class="hint" id="redrawCount">引き直し 2/2</span><button class="mini-action" id="redraw">↻ 捨てて引く</button><button class="mini-action" id="sort" aria-label="整列">⇅</button><button class="mini-action" id="transform">変換</button><button class="mini-action" id="upgrade">強化</button><button class="mini-action" id="draw">＋補充</button></div></div>
+<div class="panel"><div class="head"><b>場</b><span class="hint" id="seln">0 / 4枚</span></div><div class="arena" id="arena">手札から漢字を選択してください</div><div class="arena-bottom"><span class="hint">今回の獲得点</span><strong class="score" id="last">0</strong></div><div class="btnrow"><button class="btn" id="play">✦ 出す</button><button class="btn secondary" id="clear">解除</button></div></div>
 <div class="panel"><div class="head"><b>得点内訳</b><span class="hint">役・効果の発動履歴</span></div><div class="log" id="log">プレイすると内訳が表示されます。</div></div>
 <div class="panel"><div class="head"><b>幽世の記録</b><span class="hint">ランをまたいで保存</span></div><div class="hint" id="meta"></div></div>
 <div class="btnrow"><button class="btn secondary" id="save">保存</button><button class="btn red" id="reset">⏻ 終了</button></div></div>
@@ -152,10 +192,10 @@ function make(d){return{id:Math.random().toString(36).slice(2),k:d[0],st:d[1],ra
 function say(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),1500)}
 function selected(){let ids=S.selection||[];return ids.map(id=>S.hand.find(c=>c.id===id)).filter(Boolean)}
 function log(t){S.log.push(t);if(S.log.length>60)S.log.shift()}
-function save(){try{localStorage.setItem('jisen-v09',JSON.stringify(S));localStorage.setItem('jisen-meta',JSON.stringify(S.meta))}catch(e){}}
-function load(){try{let x=JSON.parse(localStorage.getItem('jisen-v09'))||JSON.parse(localStorage.getItem('jisen-v07'))||JSON.parse(localStorage.getItem('jisen-v06'))||JSON.parse(localStorage.getItem('jisen-v05'))||JSON.parse(localStorage.getItem('jisen-v04'))||JSON.parse(localStorage.getItem('jisen-v03'));let m=JSON.parse(localStorage.getItem('jisen-meta'))||{wins:0,best:0,unlocked:[],runs:0};if(x&&x.deck&&x.hand){S=x;S.meta=m;S.selection=Array.isArray(S.selection)?S.selection:S.hand.filter(c=>c.sel).map(c=>c.id);S.hand.forEach(c=>c.sel=S.selection.includes(c.id));return true}S={meta:m};return false}catch(e){return false}}
+function save(){try{localStorage.setItem('jisen-v10',JSON.stringify(S));localStorage.setItem('jisen-meta',JSON.stringify(S.meta))}catch(e){}}
+function load(){try{let x=JSON.parse(localStorage.getItem('jisen-v10'))||JSON.parse(localStorage.getItem('jisen-v09'))||JSON.parse(localStorage.getItem('jisen-v07'))||JSON.parse(localStorage.getItem('jisen-v06'))||JSON.parse(localStorage.getItem('jisen-v05'))||JSON.parse(localStorage.getItem('jisen-v04'))||JSON.parse(localStorage.getItem('jisen-v03'));let m=JSON.parse(localStorage.getItem('jisen-meta'))||{wins:0,best:0,unlocked:[],runs:0};if(x&&x.deck&&x.hand){S=x;S.meta=m;S.redraws=Number.isFinite(S.redraws)?S.redraws:2;S.selection=Array.isArray(S.selection)?S.selection:S.hand.filter(c=>c.sel).map(c=>c.id);S.hand.forEach(c=>c.sel=S.selection.includes(c.id));return true}S={meta:m};return false}catch(e){return false}}
 function draw(n,trigger=true){let got=0;while(n-->0&&S.hand.length<8){if(!S.deck.length){S.deck=shuffle(S.discard);S.discard=[]}if(!S.deck.length)break;S.hand.push(S.deck.pop());got++}if(trigger&&got&&S.items.some(i=>i.effect==='drawCash')&&S.drawCash<2){S.money++;S.drawCash++;log('雲錦：補充で+1銭')}return got}
-function newRun(){let start=['日','月','火','水','木','土','山','川','人','口','手','心','力','目','雨','花','空','星','炎','氷'];let meta=S?.meta||{wins:0,best:0,unlocked:[],runs:0};meta.runs++;S={meta,round:1,target:500,score:0,hands:4,money:4,deck:shuffle(start.map(k=>make(DATA.find(d=>d[0]===k)))),hand:[],discard:[],items:[],cons:[],maxItems:5,maxCons:2,log:[],selection:[],last:0,nextMult:false,nextWord:0,drawCash:0,shop:null,endless:false};draw(6,false);save();render()}
+function newRun(){let start=['日','月','火','水','木','土','山','川','人','口','手','心','力','目','雨','花','空','星','炎','氷'];let meta=S?.meta||{wins:0,best:0,unlocked:[],runs:0};meta.runs++;S={meta,round:1,target:500,score:0,hands:4,money:4,redraws:2,deck:shuffle(start.map(k=>make(DATA.find(d=>d[0]===k)))),hand:[],discard:[],items:[],cons:[],maxItems:5,maxCons:2,log:[],selection:[],last:0,nextMult:false,nextWord:0,drawCash:0,shop:null,endless:false};draw(8,false);save();render()}
 function getWords(cs){
 // 1枚の漢字カードを複数の熟語で共有できる。例：空・手・札 → 空手／手札。
 let counts={};cs.forEach(c=>counts[c.k]=(counts[c.k]||0)+1);let seen=new Set(),out=[];
@@ -164,7 +204,7 @@ return out;
 }
 function play(){let cs=selected();if(!cs.length)return say('漢字を選択してください');let lines=[],cardBase=cs.reduce((a,c)=>a+c.base,0),base=cardBase,mult=1,roles=0;lines.push(`カード基本点：${cs.map(c=>c.k+' '+c.base).join(' + ')} = ${cardBase}`);
 if(S.items.some(i=>i.effect==='baseMult')){base=Math.floor(base*1.2);lines.push('大筆：基本点×1.2')}
-let st=cs.reduce((a,c)=>a+c.st,0),sb=Math.floor(st**1.22);if(S.items.some(i=>i.effect==='strokeMult'))sb=Math.floor(sb*1.5);base+=sb;lines.push(`総画数 ${st}画ボーナス +${sb}`);
+let st=cs.reduce((a,c)=>a+c.st,0),sb=Math.floor(st/2);if(S.items.some(i=>i.effect==='strokeMult'))sb=Math.floor(sb*1.5);base+=sb;lines.push(`画数ボーナス：${st}画 ÷ 2（切り捨て） +${sb}`);
 let groups=key=>{let m={};cs.forEach(c=>m[c[key]]=(m[c[key]]||0)+1);return Object.values(m).filter(n=>n>1)};
 let dup=groups('k').reduce((a,n)=>a+n*(n-1)*18,0);if(dup){base+=dup;roles++;lines.push(`同字役 +${dup}`)}let db=S.items.filter(i=>i.effect==='dupBonus').length*45;if(db&&dup){base+=db;lines.push(`双字の印：同字役追加 +${db}`)}
 let sr=groups('st').reduce((a,n)=>a+n*10,0);if(sr){if(S.items.some(i=>i.effect==='strokeRole'))sr*=2;base+=sr;roles++;lines.push(`同画数役 +${sr}`)}
@@ -183,11 +223,35 @@ if(cs.length>1&&groups('k').length&&S.items.some(i=>i.effect==='duplicateMult'))
 if(S.nextWord){base+=S.nextWord;lines.push(`熟語札 +${S.nextWord}`);S.nextWord=0}if(S.nextMult){mult*=2;lines.push('墨継ぎ ×2');S.nextMult=false}
 let total=Math.floor(base*mult);lines.push(`合計：${base} × ${mult.toFixed(2)} = ${total}`);S.score+=total;S.last=total;S.hands--;S.discard.push(...cs.map(c=>({...c,sel:false})));let playedIds=new Set(S.selection);S.hand=S.hand.filter(c=>!playedIds.has(c.id));S.selection=[];S.log=lines;
 if(S.score>=S.target)clearRound();else if(S.hands<=0)endRun();save();render()}
-function clearRound(){let bossClear=S.round%3===0;let reward=4+S.items.filter(i=>i.effect==='cash').length*3+(bossClear?4:0);S.money+=reward;S.meta.wins++;S.meta.best=Math.max(S.meta.best,S.round);let newly=[];if(S.meta.wins>=1&&!S.meta.unlocked.includes('龍')){S.meta.unlocked.push('龍');newly.push('龍')};if(S.meta.wins>=2&&!S.meta.unlocked.includes('夢')){S.meta.unlocked.push('夢');newly.push('夢')};if(S.meta.wins>=3&&!S.meta.unlocked.includes('鬱')){S.meta.unlocked.push('鬱');newly.push('鬱')};log(`${bossClear?'妖怪撃破・':'ラウンド達成・'}報酬 +${reward}銭`);save();openShop(newly)}
+function redrawSelected(){
+ const cards=selected();
+ if(!cards.length)return say('引き直す漢字を選択してください');
+ if((S.redraws??2)<=0)return say('引き直し回数がありません');
+ const ids=new Set(cards.map(c=>c.id));
+ S.discard.push(...cards.map(c=>({...c,sel:false})));
+ S.hand=S.hand.filter(c=>!ids.has(c.id));S.selection=[];
+ const n=draw(cards.length,false);S.redraws--;
+ log(`${cards.length}枚を引き直し（残り${S.redraws}回）`);
+ save();render();say(`${n}枚引き直しました`);
+}
+function clearRound(){
+ const bossClear=S.round%3===0;
+ const reward=4+S.items.filter(i=>i.effect==='cash').length*3+(bossClear?4:0);
+ S.money+=reward;S.meta.wins++;S.meta.best=Math.max(S.meta.best,S.round);
+ const newly=[];
+ if(S.meta.wins>=1&&!S.meta.unlocked.includes('龍')){S.meta.unlocked.push('龍');newly.push('龍')}
+ if(S.meta.wins>=2&&!S.meta.unlocked.includes('夢')){S.meta.unlocked.push('夢');newly.push('夢')}
+ if(S.meta.wins>=3&&!S.meta.unlocked.includes('鬱')){S.meta.unlocked.push('鬱');newly.push('鬱')}
+ log(`${bossClear?'妖怪撃破':'試練達成'}・報酬 +${reward}銭`);save();
+ modal(bossClear?'妖怪撃破！':'試練達成！',
+ `<div class="clear-stamp">${bossClear?'討':'成'}</div><p class="clear-message">${bossClear?'妖怪を退けた。幽世に静寂が戻る。':'目標点を超え、試練を突破した。'}</p><div class="clear-reward">報酬 <b>＋${reward}文</b></div>${newly.length?`<p class="unlock-note">新たな文字を発見：${newly.join('・')}</p>`:''}`,
+ [['市へ進む',()=>{close();openShop(newly)}]]);
+}
+
 function endRun(){S.meta.best=Math.max(S.meta.best,S.round);save();modal('ラン終了',`目標 ${S.target} 点に届きませんでした。到達ラウンド：${S.round}。恒久記録は保存されました。`,[['新しいラン',()=>{close();newRun()}]])}
 function modal(title,html,actions=[]){$('mt').textContent=title;$('mb').innerHTML=html+(actions.length?'<div class="btnrow">'+actions.map((a,i)=>`<button class="btn ${i?'secondary':''}" data-a="${i}">${a[0]}</button>`).join('')+'</div>':'');$('mb').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>actions[+b.dataset.a][1]());$('overlay').style.display='flex'}
 function close(){$('overlay').style.display='none'}
-function shopStock(){let items=shuffle(ITEMS.filter(d=>!S.items.some(i=>i.id===d[0])&&(!d[6]||S.meta.unlocked.includes(d[6])))).slice(0,3);let ks=shuffle(DATA.filter(d=>!['龍','夢','鬱'].includes(d[0])||S.meta.unlocked.includes(d[0]))).slice(0,3).map(make);let cons=shuffle(CONS).slice(0,2);return{items,ks,cons}}
+function shopStock(){let items=shuffle(ITEMS.filter(d=>!S.items.some(i=>i.id===d[0])&&(!d[6]||S.meta.unlocked.includes(d[6])))).slice(0,1);let ks=shuffle(DATA.filter(d=>!['龍','夢','鬱'].includes(d[0])||S.meta.unlocked.includes(d[0]))).slice(0,1);let cons=shuffle(CONS).slice(0,1);return{items,ks,cons}}
 const ITEMS=[['名筆','各カード+4点',5,'flat',4],['古語辞典','熟語ごとに+35点',6,'word',35],['朱印','2種類以上の役成立で×1.5',7,'roleMult',1.5],['硯','同画数役を2倍',6,'strokeRole',2],['縁の糸','同部首役で+70点',6,'radical',70],['古書','熟語点を1.3倍',8,'wordMult',1.3],['金箔押し','最終倍率+0.25',9,'mult',.25],['蒐集家','クリア報酬+3銭',8,'cash',3],['余韻の鈴','4枚プレイで+90点',6,'three',90],['鏡文字','同じ漢字があれば×2',8,'duplicateMult',2],['豪筆','画数ボーナスを1.5倍',8,'strokeMult',1.5],['墨守','同部首役で倍率+0.5',8,'radMult',.5],['連歌','熟語2個以上で+120点',9,'multiWord',120],['大筆','基本点合計を1.2倍',9,'baseMult',1.2],['双字の印','同字役成立時に追加+45点',7,'dupBonus',45],['偏旁の縁','同部首役成立時に追加+45点',7,'radExtra',45],['熟語蒐集','熟語1語ごとに追加+20点',7,'wordStack',20],['四字の構え','4枚プレイ時に追加倍率+0.5',9,'fourMult',.5],['一字一会','3枚以上・全て異なる漢字で倍率+0.25',7,'uniqueMult',.25],['画竜点睛','総画数32以上で+120点',8,'strokeThreshold',120],['百花繚乱','3種類以上の役成立で×1.4',10,'roleTriple',1.4]];
 function openShop(unlocks=[]){
 S.shop=shopStock();
@@ -197,17 +261,17 @@ function renderShop(){
 const items=$('shopitems'),ks=$('shopkanji'),cons=$('shopcons');if(!items||!ks||!cons)return;
 items.innerHTML='';ks.innerHTML='';cons.innerHTML='';
 S.shop.items.forEach(d=>{let b=document.createElement('button');b.dataset.icon='護';b.innerHTML=`<span class="shop-cost">${d[2]}文</span><b>${d[0]}</b><span class="shop-desc">${d[1]}</span>`;b.disabled=S.money<d[2]||S.items.length>=S.maxItems;b.onclick=()=>{S.money-=d[2];S.items.push({id:d[0],name:d[0],desc:d[1],effect:d[3],value:d[4]});S.shop.items=S.shop.items.filter(x=>x[0]!==d[0]);save();render();renderShop()};items.append(b)});
-S.shop.ks.forEach(c=>{let cost=c[4]===2?5:c[4]===1?4:2;let b=document.createElement('button');b.dataset.icon=c[0];b.innerHTML=`<span class="shop-cost">${cost}文</span><b>${c[0]} · ${c[1]}画</b><span class="shop-desc">基本点 ${c[1]} · デッキに加える</span>`;b.disabled=S.money<cost;b.onclick=()=>{modal('漢字札を迎える',`「${c[0]}」をどこに加えますか？`,[['デッキに加える',()=>{S.money-=cost;S.deck.push(make(c));save();close();render();openShop()}],['手札と交換',()=>{let opts=S.hand.map((x,i)=>`<button class="btn secondary" data-replace="${i}">${x.k}（${x.st}画）</button>`).join('');$('mb').innerHTML='<p>交換する札を選択。</p><div class="shop">'+opts+'</div>';$('mb').querySelectorAll('[data-replace]').forEach(x=>x.onclick=()=>{let i=+x.dataset.replace;S.money-=cost;let old=S.hand[i],replacement=make(c);replacement.id=old.id;replacement.sel=false;S.hand[i]=replacement;S.selection=S.selection.filter(id=>id!==old.id);save();close();render();openShop()})}]] )};ks.append(b)});
+S.shop.ks.forEach(c=>{let cost=c[4]===2?5:c[4]===1?4:2;let b=document.createElement('button');b.dataset.icon=c[0];b.innerHTML=`<span class="shop-cost">${cost}文</span><b>${c[0]}</b><span class="shop-desc">基本点 ${c[1]} · デッキに追加</span>`;b.disabled=S.money<cost;b.onclick=()=>{modal('漢字札を迎える',`「${c[0]}」をどこに加えますか？`,[['デッキに加える',()=>{S.money-=cost;S.deck.push(make(c));save();close();render();openShop()}],['手札と交換',()=>{let opts=S.hand.map((x,i)=>`<button class="btn secondary" data-replace="${i}">${x.k}（${x.st}画）</button>`).join('');$('mb').innerHTML='<p>交換する札を選択。</p><div class="shop">'+opts+'</div>';$('mb').querySelectorAll('[data-replace]').forEach(x=>x.onclick=()=>{let i=+x.dataset.replace;S.money-=cost;let old=S.hand[i],replacement=make(c);replacement.id=old.id;replacement.sel=false;S.hand[i]=replacement;S.selection=S.selection.filter(id=>id!==old.id);save();close();render();openShop()})}]] )};ks.append(b)});
 S.shop.cons.forEach(c=>{let b=document.createElement('button');b.dataset.icon='◈';b.innerHTML=`<span class="shop-cost">4文</span><b>${c[0]}</b><span class="shop-desc">${c[1]}</span>`;b.disabled=S.money<4||S.cons.length>=S.maxCons;b.onclick=()=>{S.money-=4;S.cons.push({name:c[0],desc:c[1],effect:c[2]});S.shop.cons=S.shop.cons.filter(x=>x!==c);save();render();renderShop()};cons.append(b)});
 $('shopmoney').textContent=S.money;
 $('reroll').onclick=()=>{if(S.money<2)return say('銭が足りません');S.money-=2;S.shop=shopStock();save();render();renderShop()};
-$('next').onclick=()=>{close();S.round++;S.target=Math.ceil(S.target*1.65);S.score=0;S.hands=4;S.drawCash=0;S.hand=[];S.selection=[];S.log=[];S.last=0;draw(6);save();render()}
+$('next').onclick=()=>{close();S.round++;S.target=Math.ceil(S.target*1.65);S.score=0;S.hands=4;S.redraws=2;S.drawCash=0;S.hand=[];S.selection=[];S.log=[];S.last=0;draw(8);save();render()}
 }
 function transform(){let c=selected()[0];if(!c)return say('変換するカードを1枚選択してください');let candidates=DATA.filter(d=>d[0]!==c.k&&Math.abs(d[1]-c.st)<=3&&(!c.rad||d[2]===c.rad||d[3]===c.part));if(!candidates.length)candidates=DATA.filter(d=>d[0]!==c.k&&Math.abs(d[1]-c.st)<=2);candidates=shuffle(candidates).slice(0,6);let html='<p>画数差±3を基本に、部首または構成要素が近い漢字を候補にします。変換には3銭必要です。</p><div class="shop" id="transgrid"></div>';modal('漢字変換',html);let g=$('transgrid');candidates.forEach(d=>{let b=document.createElement('button');b.innerHTML=`<b>${d[0]} · ${d[1]}画</b>基本点 ${d[1]}<br>部首 ${d[2]}`;b.disabled=S.money<3;b.onclick=()=>{S.money-=3;let n=make(d);n.id=c.id;n.sel=c.sel;S.hand[S.hand.findIndex(x=>x.id===c.id)]=n;save();close();render()};g.append(b)})}
 function upgrade(){let c=selected()[0];if(!c)return say('強化するカードを1枚選択してください');if(c.base>=c.st+15)return say('このカードの基本強化上限です');if(S.money<3)return say('銭が足りません');modal('漢字カード強化',`「${c.k}」の基本点を+3します。費用は3銭です。`,[['強化する',()=>{S.money-=3;c.base+=3;c.up=(c.up||0)+3;save();close();render()}]])}
 function useCons(i){let c=S.cons[i],target=selected()[0];if(['upgrade','remove'].includes(c.effect)&&!target)return say('対象カードを1枚選択してください');if(c.effect==='nextMult')S.nextMult=true;if(c.effect==='nextWord')S.nextWord+=100;if(c.effect==='upgrade'){target.base+=5;target.up=(target.up||0)+5}if(c.effect==='remove'){S.hand=S.hand.filter(x=>x.id!==target.id);S.deck=S.deck.filter(x=>x.id!==target.id);S.discard=S.discard.filter(x=>x.id!==target.id);S.selection=S.selection.filter(id=>id!==target.id)}if(c.effect==='redraw'){S.discard.push(...S.hand.map(x=>({...x,sel:false})));S.hand=[];S.selection=[];draw(6)}S.cons.splice(i,1);log(`${c.name}を使用`);save();render()}
-function render(){if(!S)return;const bossNames=['鬼火','山姥','大天狗'];const bossName=bossNames[(Math.floor(S.round/3)-1)%bossNames.length];$('modeLabel').textContent=`${S.endless?'ENDLESS · ':''}ROUND ${S.round}${S.round%3===0?' · '+bossName+' 襲来':''}`;const enemy=S.round%3===0?bossName:['餓鬼','夜叉','土蜘蛛'][Math.floor((S.round-1)/3)%3];$('enemy-kicker').textContent=`THE YOKAI · ROUND ${S.round}`;$('enemy-name').textContent=enemy;$('enemy-desc').textContent=S.round%3===0?'大妖が姿を現した。目標点を超え、これを退けよ。':'文字の霊力に引き寄せられた妖怪。次の試練が近い。';$('target').textContent=S.target.toLocaleString();$('score').textContent=S.score.toLocaleString();$('hands').textContent=S.hands;$('money').textContent=S.money;$('hn').textContent=S.hand.length;$('progress').style.width=Math.min(100,S.score/S.target*100)+'%';$('last').textContent=S.last.toLocaleString();$('seln').textContent=selected().length+' / 4枚';$('hand').innerHTML='';S.hand.forEach(c=>{let b=document.createElement('button');b.className='card '+(c.sel?'selected ':'')+(c.rar===1?'rare':c.rar===2?'legend':'');b.innerHTML=`<span class="card-value">${c.base}</span>${c.rar?'<span class="rarity-mark">◆</span>':''}<span class="glyph">${c.k}</span>`;b.onclick=()=>{if(!c.sel&&selected().length>=4)return say('最大4枚です');c.sel=!c.sel;if(c.sel){S.selection.push(c.id)}else{S.selection=S.selection.filter(id=>id!==c.id)}render()};$('hand').append(b)});$('arena').innerHTML=selected().length?selected().map(c=>`<div class="card"><span class="card-value">${c.base}</span><span class="glyph">${c.k}</span></div>`).join(''):'手札から漢字を選択してください';
-$('items').innerHTML=S.items.length?S.items.map(i=>`<div class="item"><b>✦ ${i.name}</b>${i.desc}</div>`).join(''):'<span class="hint">護符なし</span>';$('icap').textContent=`${S.items.length}/${S.maxItems}`;$('cons').innerHTML=S.cons.length?S.cons.map((c,i)=>`<button class="item" data-c="${i}"><b>${c.name}</b>${c.desc}<br><small>◈ 使用</small></button>`).join(''):'<span class="hint">消耗品なし</span>';$('cons').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>useCons(+b.dataset.c));$('ccap').textContent=`${S.cons.length}/${S.maxCons}`;$('log').innerHTML=S.log.length?S.log.map(x=>`<div>${x}</div>`).join(''):'プレイすると内訳が表示されます。';$('meta').textContent=`クリア回数 ${S.meta.wins}回 / 最高到達ラウンド ${S.meta.best} / プレイ回数 ${S.meta.runs}回 / 恒久解放：${S.meta.unlocked.join('・')||'なし'}`;$('play').disabled=!selected().length;$('clear').disabled=!selected().length;$('draw').disabled=S.hand.length>=6||(!S.deck.length&&!S.discard.length)}
-$('play').onclick=play;$('clear').onclick=()=>{S.hand.forEach(c=>c.sel=false);S.selection=[];render()};$('draw').onclick=()=>{let n=draw(6-S.hand.length);say(n+'枚補充');save();render()};$('sort').onclick=()=>{S.hand.sort((a,b)=>a.st-b.st);render()};$('transform').onclick=transform;$('upgrade').onclick=upgrade;$('save').onclick=()=>{save();say('セーブしました')};$('reset').onclick=()=>modal('ランを終了','現在のランを終了して新しいランを開始しますか？',[['新しいラン',()=>{close();newRun()}]]);$('close').onclick=close;$('help').onclick=()=>modal('遊び方','<p>手札6枚から最大4枚の漢字を選び、タップした順番でプレイ。画数、同字、同画数、同部首、共通構成要素、熟語が重なって得点になります。</p><p>目標達成後はショップでアイテム・漢字・消耗品を購入できます。漢字は追加または手札と交換できます。カード変換・強化は手札で対象を選択して操作します。</p><p>3ラウンドごとはボスラウンド（目標点が通常より高い設定）。ラウンドを重ね続けるエンドレス進行です。恒久アンロックはクリア回数に応じて追加されます。</p><p>辞書・部首・構成要素は試験データで、完全収録ではありません。</p>');
+function render(){if(!S)return;const bossNames=['鬼火','山姥','大天狗'];const bossName=bossNames[(Math.floor(S.round/3)-1)%bossNames.length];$('modeLabel').textContent=`${S.endless?'ENDLESS · ':''}ROUND ${S.round}${S.round%3===0?' · '+bossName+' 襲来':''}`;const enemy=S.round%3===0?bossName:['餓鬼','夜叉','土蜘蛛'][Math.floor((S.round-1)/3)%3];$('enemy-kicker').textContent=`THE YOKAI · ROUND ${S.round}`;$('enemy-name').textContent=enemy;$('enemy-desc').textContent=S.round%3===0?'大妖が姿を現した。目標点を超え、これを退けよ。':'文字の霊力に引き寄せられた妖怪。次の試練が近い。';$('target').textContent=S.target.toLocaleString();$('score').textContent=S.score.toLocaleString();$('hands').textContent=S.hands;$('money').textContent=S.money;$('hn').textContent=S.hand.length;$('hn-label').textContent=S.hand.length+'枚';$('redrawCount').textContent=`引き直し ${S.redraws??2}/2`;$('progress').style.width=Math.min(100,S.score/S.target*100)+'%';$('last').textContent=S.last.toLocaleString();$('seln').textContent=selected().length+' / 4枚';$('hand').innerHTML='';S.hand.forEach(c=>{let b=document.createElement('button');b.className='card '+(c.sel?'selected ':'')+(c.rar===1?'rare':c.rar===2?'legend':'');b.innerHTML=`<span class="card-value">${c.base}</span>${c.rar?'<span class="rarity-mark">◆</span>':''}<span class="glyph">${c.k}</span>`;b.onclick=()=>{if(!c.sel&&selected().length>=4)return say('最大4枚です');c.sel=!c.sel;if(c.sel){S.selection.push(c.id)}else{S.selection=S.selection.filter(id=>id!==c.id)}render()};$('hand').append(b)});$('arena').innerHTML=selected().length?selected().map(c=>`<div class="card"><span class="card-value">${c.base}</span><span class="glyph">${c.k}</span></div>`).join(''):'手札から漢字を選択してください';
+$('items').innerHTML=S.items.length?S.items.map(i=>`<div class="item"><b>✦ ${i.name}</b>${i.desc}</div>`).join(''):'<span class="hint">護符なし</span>';$('icap').textContent=`${S.items.length}/${S.maxItems}`;$('cons').innerHTML=S.cons.length?S.cons.map((c,i)=>`<button class="item" data-c="${i}"><b>${c.name}</b>${c.desc}<br><small>◈ 使用</small></button>`).join(''):'<span class="hint">消耗品なし</span>';$('cons').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>useCons(+b.dataset.c));$('ccap').textContent=`${S.cons.length}/${S.maxCons}`;$('log').innerHTML=S.log.length?S.log.map(x=>`<div>${x}</div>`).join(''):'プレイすると内訳が表示されます。';$('meta').textContent=`クリア回数 ${S.meta.wins}回 / 最高到達ラウンド ${S.meta.best} / プレイ回数 ${S.meta.runs}回 / 恒久解放：${S.meta.unlocked.join('・')||'なし'}`;$('play').disabled=!selected().length;$('clear').disabled=!selected().length;$('redraw').disabled=!selected().length||(S.redraws??2)<=0;$('draw').disabled=S.hand.length>=8||(!S.deck.length&&!S.discard.length)}
+$('play').onclick=play;$('clear').onclick=()=>{S.hand.forEach(c=>c.sel=false);S.selection=[];render()};$('draw').onclick=()=>{let n=draw(8-S.hand.length);say(n+'枚補充');save();render()};$('redraw').onclick=redrawSelected;$('sort').onclick=()=>{S.hand.sort((a,b)=>a.st-b.st);render()};$('transform').onclick=transform;$('upgrade').onclick=upgrade;$('save').onclick=()=>{save();say('セーブしました')};$('reset').onclick=()=>modal('ランを終了','現在のランを終了して新しいランを開始しますか？',[['新しいラン',()=>{close();newRun()}]]);$('close').onclick=close;$('help').onclick=()=>modal('遊び方','<p>手札8枚から最大4枚の漢字を選び、タップした順番でプレイ。画数、同字、同画数、同部首、共通構成要素、熟語が重なって得点になります。</p><p>各ラウンド2回まで、選択した札を捨てて同じ枚数を引き直せます。カード左上の数値は画数と同じ基本点です。別枠の画数ボーナスは、出した漢字の総画数÷2（小数点以下切り捨て）です。達成・撃破演出の後、ショップに進みます。ショップは各カテゴリ1品ずつ、最大3品です。目標達成後はショップでアイテム・漢字・消耗品を購入できます。漢字は追加または手札と交換できます。カード変換・強化は手札で対象を選択して操作します。</p><p>3ラウンドごとはボスラウンド（目標点が通常より高い設定）。ラウンドを重ね続けるエンドレス進行です。恒久アンロックはクリア回数に応じて追加されます。</p><p>辞書・部首・構成要素は試験データで、完全収録ではありません。</p>');
 if(!load())newRun();else render();$('enterGame').onclick=()=>{$('splash').style.display='none';$('gameApp').classList.add('entered')};if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
